@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhantomDroid v2.0 — DUAL-EYE COMMANDER</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #010405;
+            color: #4affaa;
+            font-family: 'Consolas', monospace;
+            padding: 1rem;
+            overflow-x: hidden;
+        }
+
+        .hud-wrapper {
+            max-width: 1600px;
+            margin: auto;
+            border: 1px solid #1a3a2a;
+            border-radius: 12px;
+            height: 97vh;
+            display: flex;
+            flex-direction: column;
+            background: #020608;
+        }
+
+        .hud-header {
+            padding: 1rem 2rem;
+            border-bottom: 2px solid #1a3a2a;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #050b0e;
+        }
+
+        .hud-header h1 {
+            font-size: 1.3rem;
+            letter-spacing: 5px;
+            color: #afffd4;
+            font-weight: 100;
+            text-transform: uppercase;
+        }
+
+        #deviceSelector {
+            background: #030607;
+            color: #4affaa;
+            border: 1px solid #4affaa;
+            padding: 6px 15px;
+            border-radius: 4px;
+            outline: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .monitor-row {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1px;
+            background: #1a3a2a;
+            border-bottom: 1px solid #1a3a2a;
+        }
+
+        .monitor-cell {
+            background: #020506;
+            padding: 0.8rem;
+            text-align: center;
+        }
+
+        .monitor-cell span {
+            display: block;
+            font-size: 0.6rem;
+            color: #4affaa;
+            opacity: 0.6;
+            text-transform: uppercase;
+            margin-bottom: 3px;
+            letter-spacing: 1px;
+        }
+
+        .monitor-cell div {
+            font-size: 1rem;
+            font-weight: bold;
+            color: #afffd4;
+        }
+
+        .command-hub {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 1rem;
+            padding: 1rem;
+            flex: 1;
+            min-height: 0;
+        }
+
+        .menu-scroller {
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #1a3a2a #030607;
+            padding-right: 0.8rem;
+        }
+
+        .cat-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .cat-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 0.8rem;
+            border-bottom: 1px solid #1a3a2a;
+            padding-bottom: 0.4rem;
+        }
+
+        .cat-title span {
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: #afffd4;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .cat-icon {
+            width: 12px;
+            height: 12px;
+            background: #4affaa;
+            border-radius: 2px;
+        }
+
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.3rem;
+        }
+
+        .cmd-item {
+            font-size: 0.75rem;
+            color: #6bb58b;
+            cursor: pointer;
+            padding: 0.3rem 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.1s;
+            border: 1px solid transparent;
+        }
+
+        .cmd-item:hover {
+            background: #0a1f18;
+            color: #afffd4;
+            border-color: #1a3a2a;
+        }
+
+        .cmd-num {
+            color: #afffd4;
+            font-weight: bold;
+            min-width: 1.5rem;
+        }
+
+        .console-bay {
+            border: 1px solid #1a3a2a;
+            background: #010304;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .console-title {
+            padding: 0.6rem 1rem;
+            background: #050b0e;
+            font-size: 0.7rem;
+            border-bottom: 1px solid #1a3a2a;
+            color: #6bb58b;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .output-view {
+            padding: 1.2rem;
+            font-size: 0.82rem;
+            color: #c0ffe0;
+            flex: 1;
+            overflow-y: auto;
+            font-family: 'Consolas', monospace;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            scrollbar-width: thin;
+        }
+
+        .input-bar {
+            background: #050b0e;
+            padding: 0.8rem;
+            display: flex;
+            gap: 10px;
+            border-top: 1px solid #1a3a2a;
+        }
+
+        #prompt {
+            flex: 1;
+            background: #020506;
+            border: 1px solid #1a3a2a;
+            color: #4affaa;
+            padding: 8px 15px;
+            outline: none;
+            border-radius: 4px;
+        }
+
+        #exe {
+            background: #0a1f18;
+            color: #4affaa;
+            border: 1px solid #1a3a2a;
+            padding: 8px 20px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .emergency-row {
+            padding: 1rem;
+            background: #050b0e;
+            border-top: 2px solid #4a0000;
+            display: flex;
+            justify-content: center;
+        }
+
+        .btn-99 {
+            padding: 0.7rem 3rem;
+            background: #4a0000;
+            color: #ff9a9a;
+            border: 1px solid #ff4a4a;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="hud-wrapper">
+        <div class="hud-header">
+            <h1>PhantomDroid v2.0 — DUAL-EYE</h1>
+            <div id="fleetStatus" style="font-size:0.8rem; color:#4affaa;">[ FLEET: SCANNING ]</div>
+            <select id="deviceSelector">
+                <option value="">-- [SCAN] --</option>
+            </select>
+        </div>
+        <div class="monitor-row">
+            <div class="monitor-cell"><span>[ BATERAI ]</span>
+                <div id="st-bat">---</div>
+            </div>
+            <div class="monitor-cell"><span>[ SUHU ]</span>
+                <div id="st-temp">---</div>
+            </div>
+            <div class="monitor-cell"><span>[ DISK ]</span>
+                <div id="st-disk">---</div>
+            </div>
+            <div class="monitor-cell"><span>[ WiFi SNR ]</span>
+                <div id="st-wifi">---</div>
+            </div>
+            <div class="monitor-cell"><span>[ SERIAL ]</span>
+                <div id="st-serial">---</div>
+            </div>
+        </div>
+        <div class="command-hub">
+            <div class="menu-scroller">
+                <div class="cat-group">
+                    <div class="cat-title">
+                        <div class="cat-icon"></div><span>📟 DEVICE MANAGEMENT</span>
+                    </div>
+                    <div class="items-grid" id="grid-1"></div>
+                </div>
+                <div class="cat-group">
+                    <div class="cat-title">
+                        <div class="cat-icon"></div><span>📦 APP MANAGEMENT</span>
+                    </div>
+                    <div class="items-grid" id="grid-2"></div>
+                </div>
+                <div class="cat-group">
+                    <div class="cat-title">
+                        <div class="cat-icon"></div><span>📂 FILE OPERATIONS</span>
+                    </div>
+                    <div class="items-grid" id="grid-3"></div>
+                </div>
+                <div class="cat-group">
+                    <div class="cat-title">
+                        <div class="cat-icon"></div><span>🖥️ SCREEN SHARING</span>
+                    </div>
+                    <div class="items-grid" id="grid-4"></div>
+                </div>
+                <div class="cat-group">
+                    <div class="cat-title">
+                        <div class="cat-icon"></div><span>📡 WIFI MANAGEMENT</span>
+                    </div>
+                    <div class="items-grid" id="grid-5"></div>
+                </div>
+                <div class="cat-group">
+                    <div class="cat-title" style="border-color:#5a1f1f;">
+                        <div class="cat-icon" style="background:#ff4a4a;"></div><span>🛡️ SECURITY & SPY</span>
+                    </div>
+                    <div class="items-grid" id="grid-6"></div>
+                </div>
+                <div class="cat-group">
+                    <div class="cat-title" style="border-color:#5a1f1f;">
+                        <div class="cat-icon" style="background:#4a5aff;"></div><span>🌐 GLOBAL ACCESS</span>
+                    </div>
+                    <div class="items-grid" id="grid-7"></div>
+                </div>
+            </div>
+            <div class="console-bay">
+                <div class="console-title">>> ANALYTICS CONSOLE</div>
+                <div class="output-view" id="logOut">> Dual-Eye System Active. Front camera #78 is LIVE.</div>
+                <div class="input-bar">
+                    <input type="text" id="prompt" placeholder="$ execute cmd CID...">
+                    <button id="exe">RUN</button>
+                </div>
+            </div>
+        </div>
+        <div class="emergency-row">
+            <div class="btn-99" onclick="execCmd(99)">🚀 #99: ACTIVATE EMERGENCY GATEWAY (v2.7 FIXED)</div>
+        </div>
+    </div>
+    <script>
+        const API = "http://localhost:5000";
+        const menu = new Map(); const inter = [2, 7, 10, 11, 22, 23, 25, 26, 81];
+        const reg = (n, t) => menu.set(n, t);
+        [1, 2, 3, 4, 5, 6, 7, 8, 9].forEach(n => reg(n, ["List devices", "Connect WiFi", "Disconnect device", "Device info", "Restart ADB", "Check connection", "Execute shell", "Get logs", "Reboot"][n - 1]));
+        [10, 11, 12, 13, 14, 15, 16, 17, 18].forEach(n => reg(n, ["Install APK", "Uninstall app", "List packages", "Package info", "Clean data", "Force stop", "Start app", "Backup app", "Batch bypass"][n - 10]));
+        [19, 20, 21, 22, 23, 24, 25, 26, 27].forEach(n => reg(n, ["Take screen", "Multi bypass", "Record bypass", "Upload file", "Download file", "List files", "Create folder", "Delete file", "Backup bypass"][n - 19]));
+        [37, 38, 39, 40, 41, 42, 43].forEach(n => reg(n, ["Start Screen", "Custom share", "Stop sharing", "Show sessions", "Multi share", "Record Screen", "Sync folder"][n - 37]));
+        [46, 47, 48, 49, 50, 51, 52, 53, 54].forEach(n => reg(n, ["Manual WiFi", "Transfer all", "Quick setup", "WiFi status", "Disc WiFi", "Auto-sync", "Monitor log", "Service set", "Settings"][n - 46]));
+        reg(70, "Deep Security Scan"); reg(71, "Malware Purge"); reg(75, "Spy Back-Cam"); reg(76, "Spy Audio Monitor"); reg(77, "Full Mirror+Audio");
+        reg(78, "Spy Front-Cam"); // NEW FRONT CAM
+        reg(90, "Expose Dashboard"); reg(91, "Expose ADB");
+        function build() {
+            const layout = { 'grid-1': [1, 2, 3, 4, 5, 6, 7, 8, 9], 'grid-2': [10, 11, 12, 13, 14, 15, 16, 17, 18], 'grid-3': [19, 20, 21, 22, 23, 24, 25, 26, 27], 'grid-4': [37, 38, 39, 40, 41, 42, 43], 'grid-5': [46, 47, 48, 49, 50, 51, 52, 53, 54], 'grid-6': [70, 71, 75, 78, 76, 77], 'grid-7': [90, 91] };
+            for (let [id, list] of Object.entries(layout)) {
+                const con = document.getElementById(id);
+                list.forEach(n => {
+                    const d = document.createElement('div'); d.className = 'cmd-item';
+                    d.innerHTML = `<span class="cmd-num">${n}.</span> ${menu.get(n)}`;
+                    d.onclick = () => execCmd(n); con.appendChild(d);
+                });
+            }
+        }
+        async function execCmd(n) {
+            let t = ""; if (inter.includes(n)) { t = prompt(`EXEC: ${menu.get(n)}\nINPUT:`, ""); if (t === null) return; }
+            try {
+                const sn = document.getElementById('deviceSelector').value;
+                const res = await fetch(`${API}/execute`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ cmd: n, text: t, serial: sn }) });
+                const d = await res.json(); log(`➤ [#${n}] [${sn || 'AUTO'}] ${d.output || 'DONE'}`);
+            } catch { log(`⚠️ ERROR: SYSTEM OFFLINE.`); }
+        }
+        async function update() {
+            try {
+                const res = await fetch(`${API}/telemetry`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({}) });
+                const d = await res.json(); const devs = d.devices || [];
+                const sel = document.getElementById('deviceSelector'); const last = sel.value;
+                sel.innerHTML = devs.length ? "" : '<option value="">-- [SCAN] --</option>';
+                devs.forEach(v => { const o = document.createElement('option'); o.value = v.serial; o.innerText = `📱 ${v.serial}`; sel.appendChild(o); });
+                if (!last && devs.length === 1) sel.value = devs[0].serial; else if (last && devs.find(v => v.serial === last)) sel.value = last;
+                const c = devs.find(v => v.serial === sel.value);
+                if (c) {
+                    document.getElementById('fleetStatus').innerText = `[ FLEET: ONLINE (${devs.length}) ]`;
+                    document.getElementById('st-bat').innerText = (c.battery || "---") + "%"; document.getElementById('st-serial').innerText = c.serial;
+                }
+            } catch { document.getElementById('fleetStatus').innerText = "[ OFFLINE ]"; }
+        }
+        function log(t) { const o = document.getElementById('logOut'); const d = document.createElement('div'); d.innerText = t; o.appendChild(d); o.scrollTop = o.scrollHeight; }
+        document.getElementById('exe').onclick = () => { const i = document.getElementById('prompt'); execCmd(i.value.trim()); i.value = ""; };
+        build(); setInterval(update, 2000); update();
+    </script>
+</body>
+
+</html>

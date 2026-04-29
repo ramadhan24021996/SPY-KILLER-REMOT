@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>MASTER_GUIDE v2.9.5 PRO // PHANTOM_DROID</title>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background-color: #050505; color: #00ff41; font-family: 'Share Tech Mono', monospace; line-height: 1.6; padding: 40px; }
+        .hud-border { border: 2px solid #00ff41; padding: 30px; box-shadow: 0 0 30px rgba(0,255,65,0.2); position: relative; background: rgba(0,10,0,0.9); }
+        h1 { font-family: 'Orbitron', sans-serif; font-size: 2.2rem; text-align: center; margin-bottom: 30px; letter-spacing: 5px; text-shadow: 0 0 15px #00ff41; }
+        .version-badge { background: #00ff41; color: #000; padding: 2px 10px; font-weight: bold; position: absolute; top: -15px; right: 40px; }
+        
+        .section-title { font-family: 'Orbitron', sans-serif; font-size: 1.2rem; border-left: 5px solid #00ff41; padding-left: 15px; margin: 35px 0 15px 0; color: #fff; text-transform: uppercase; background: rgba(0,255,65,0.1); padding-top: 5px; padding-bottom: 5px; }
+        
+        table { width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 0.9rem; border: 1px solid rgba(0,255,65,0.3); }
+        th { background: rgba(0,255,65,0.2); color: #fff; padding: 12px; text-align: left; border-bottom: 2px solid #00ff41; }
+        td { padding: 10px; border-bottom: 1px solid rgba(0,255,65,0.1); vertical-align: top; }
+        tr:hover { background: rgba(0,255,65,0.05); }
+        
+        .id-cell { font-weight: bold; color: #fff; width: 60px; text-align: center; background: rgba(0,255,65,0.05); }
+        .cmd-cell { color: #00ff41; width: 220px; font-weight: 900; }
+        .desc-cell { color: #aaa; }
+        .sys-cell { width: 80px; font-size: 0.7rem; text-align: center; }
+        .badge { padding: 2px 6px; border-radius: 3px; font-size: 0.7rem; font-weight: bold; }
+        .bg-root { background: #ff4100; color: #000; }
+        .bg-global { background: #0088ff; color: #fff; }
+        .bg-stealth { background: #aa00ff; color: #fff; }
+
+        .note-box { border: 1px dashed #00ff41; padding: 15px; margin-top: 20px; background: rgba(0,255,65,0.02); }
+        .save-btn { display: block; width: 200px; margin: 40px auto; padding: 15px; border: 1px solid #00ff41; background: transparent; color: #00ff41; font-family: 'Orbitron'; cursor: pointer; text-align: center; text-decoration: none; }
+        .save-btn:hover { background: #00ff41; color: #000; box-shadow: 0 0 20px #00ff41; }
+        
+        footer { text-align: center; margin-top: 50px; font-size: 0.7rem; color: #444; }
+    </style>
+</head>
+<body>
+    <div class="hud-border">
+        <div class="version-badge">OPERATIONAL SYSTEM v2.9.5 PRO</div>
+        <h1>MASTER_COMMAND_REGISTRY</h1>
+        
+        <div class="note-box">
+            [📑] SINKRONISASI DASBOR: Daftar di bawah ini disusun berdasarkan kategori dan urutan yang sama persis dengan tombol pada Dashboard Taktis Anda.
+        </div>
+
+        <!-- CATEGORY: DEVICE MGMT -->
+        <div class="section-title">01. DEVICE MGMT</div>
+        <table>
+            <tr><th class="id-cell">#ID</th><th class="cmd-cell">PERINTAH</th><th class="desc-cell">KEGUNAAN & DETAIL OPERASIONAL</th><th class="sys-cell">STATUS</th></tr>
+            <tr><td class="id-cell">1</td><td class="cmd-cell">List Devices</td><td class="desc-cell">Melihat semua HP yang terdeteksi di server.</td><td><span class="badge bg-global">GLOBAL</span></td></tr>
+            <tr><td class="id-cell">2</td><td class="cmd-cell">Connect WiFi (IP)</td><td class="desc-cell">Remote koneksi menggunakan alamat IP target.</td><td><span class="badge bg-global">GLOBAL</span></td></tr>
+            <tr><td class="id-cell">3</td><td class="cmd-cell">Disconnect device</td><td class="desc-cell">Memutus jalur ADB dari PC ke HP target.</td><td><span class="badge bg-global">GLOBAL</span></td></tr>
+            <tr><td class="id-cell">4</td><td class="cmd-cell">Device info</td><td class="desc-cell">Melihat spesifikasi hardware dan software HP.</td><td><span class="badge bg-global">GLOBAL</span></td></tr>
+            <tr><td class="id-cell">5</td><td class="cmd-cell">Restart ADB</td><td class="desc-cell">Menghapus bug koneksi dengan merestart service backend.</td><td><span class="badge bg-global">SYSTEM</span></td></tr>
+            <tr><td class="id-cell">6</td><td class="cmd-cell">Check connection</td><td class="desc-cell">Uji ping dan kecepatan respon HP target.</td><td><span class="badge bg-global">GLOBAL</span></td></tr>
+            <tr><td class="id-cell">7</td><td class="cmd-cell">Execute shell</td><td class="desc-cell">Terminal manual untuk perintah Linux Android.</td><td><span class="badge bg-root">ADV</span></td></tr>
+            <tr><td class="id-cell">8</td><td class="cmd-cell">Device logcat</td><td class="desc-cell">Dump log sistem HP target secara real-time.</td><td><span class="badge bg-global">GLOBAL</span></td></tr>
+            <tr><td class="id-cell">9</td><td class="cmd-cell">Reboot phone</td><td class="desc-cell">Restart paksa HP target.</td><td><span class="badge bg-global">DANGER</span></td></tr>
+            <tr><td class="id-cell">106</td><td class="cmd-cell">Auto Scan LAN</td><td class="desc-cell">Pindai port 5555 di jaringan WiFi target.</td><td><span class="badge bg-global">SCAN</span></td></tr>
+        </table>
+
+        <!-- CATEGORY: APP MGMT -->
+        <div class="section-title">02. APP MGMT</div>
+        <table>
+            <tr><th class="id-cell">#ID</th><th class="cmd-cell">PERINTAH</th><th class="desc-cell">KEGUNAAN & DETAIL OPERASIONAL</th><th class="sys-cell">STATUS</th></tr>
+            <tr><td class="id-cell">10</td><td class="cmd-cell">Install APK</td><td class="desc-cell">Injeksi aplikasi mata-mata ke HP target.</td><td><span class="badge bg-global">GLOBAL</span></td></tr>
+            <tr><td class="id-cell">11</td><td class="cmd-cell">Uninstall APK</td><td class="desc-cell">Hapus aplikasi dari HP target secara diam-diam.</td><td><span class="badge bg-global">GLOBAL</span></td></tr>
+            <tr><td class="id-cell">12</td><td class="cmd-cell">List packages</td><td class="desc-cell">Cek seluruh aplikasi yang terpasang di HP.</td><td><span class="badge bg-global">GLOBAL</span></td></tr>
+            <tr><td class="id-cell">13</td><td class="cmd-cell">Package dump</td><td class="desc-cell">Dump detail aplikasi tertentu (Versi, Permission).</td><td><span class="badge bg-global">GLOBAL</span></td></tr>
+            <tr><td class="id-cell">14</td><td class="cmd-cell">Clear cache</td><td class="desc-cell">Hapus data history aplikasi tertentu di target.</td><td><span class="badge bg-global">GLOBAL</span></td></tr>
+            <tr><td class="id-cell">15</td><td class="cmd-cell">Force stop</td><td class="desc-cell">Matikan paksa aplikasi yang sedang berjalan.</td><td><span class="badge bg-global">GLOBAL</span></td></tr>
+            <tr><td class="id-cell">16</td><td class="cmd-cell">Launch app</td><td class="desc-cell">Buka aplikasi apapun di HP target secara paksa.</td><td><span class="badge bg-global">GLOBAL</span></td></tr>
+            <tr><td class="id-cell">17</td><td class="cmd-cell">Backup app</td><td class="desc-cell">Salin data aplikasi (Backup file) ke PC dashboard.</td><td><span class="badge bg-global">GLOBAL</span></td></tr>
+            <tr><td class="id-cell">18</td><td class="cmd-cell">Batch install</td><td class="desc-cell">Install banyak aplikasi sekaligus ke armada.</td><td><span class="badge bg-global">MULTI</span></td></tr>
+        </table>
+
+        <!-- CATEGORY: FILE OPS -->
+        <div class="section-title">03. FILE OPS</div>
+        <table>
+            <tr><th class="id-cell">#ID</th><th class="cmd-cell">PERINTAH</th><th class="desc-cell">KEGUNAAN & DETAIL OPERASIONAL</th><th class="sys-cell">STATUS</th></tr>
+            <tr><td class="id-cell">19</td><td class="cmd-cell">Quick screenshot</td><td class="desc-cell">Ambil rekaman layar statis dalam detik itu juga.</td><td><span class="badge bg-global">GLOBAL</span></td></tr>
+            <tr><td class="id-cell">20</td><td class="cmd-cell">Record 15s</td><td class="desc-cell">Rekam video layar 15 detik (Auto-Save).</td><td><span class="badge bg-global">GLOBAL</span></td></tr>
+            <tr><td class="id-cell">21</td><td class="cmd-cell">Burst capture</td><td class="desc-cell">Ambil 3 screenshot berurutan (Kecepatan tinggi).</td><td><span class="badge bg-global">GLOBAL</span></td></tr>
+            <tr><td class="id-cell">22</td><td class="cmd-cell">Push file</td><td class="desc-cell">Kirim file intelijen dari Dashboard ke SDCard HP.</td><td><span class="badge bg-global">GLOBAL</span></td></tr>
+            <tr><td class="id-cell">23</td><td class="cmd-cell">Pull file</td><td class="desc-cell">Tarik file apapun dari HP target ke Dashboard Anda.</td><td><span class="badge bg-global">GLOBAL</span></td></tr>
+            <tr><td class="id-cell">24</td><td class="cmd-cell">List file paths</td><td class="desc-cell">Jelajahi struktur folder internal HP target.</td><td><span class="badge bg-global">GLOBAL</span></td></tr>
+            <tr><td class="id-cell">25</td><td class="cmd-cell">Create folder</td><td class="desc-cell">Buat direktori baru di HP target.</td><td><span class="badge bg-global">GLOBAL</span></td></tr>
+            <tr><td class="id-cell">26</td><td class="cmd-cell">Remove folder</td><td class="desc-cell">Hapus direktori atau file permanen di HP target.</td><td><span class="badge bg-global">DANGER</span></td></tr>
+            <tr><td class="id-cell">27</td><td class="cmd-cell">Backup sdcard</td><td class="desc-cell">Lakukan kloning isi memori internal secara total.</td><td><span class="badge bg-global">PRO</span></td></tr>
+        </table>
+
+        <!-- CATEGORY: SCREEN SHARE -->
+        <div class="section-title">04. SCREEN SHARE</div>
+        <table>
+            <tr><th class="id-cell">#ID</th><th class="cmd-cell">PERINTAH</th><th class="desc-cell">KEGUNAAN & DETAIL OPERASIONAL</th><th class="sys-cell">STATUS</th></tr>
+            <tr><td class="id-cell">37</td><td class="cmd-cell">Screen Mirror PRO</td><td class="desc-cell">Mirroring latensi rendah dengan kontrol keyboard/mouse.</td><td><span class="badge bg-global">PRO</span></td></tr>
+            <tr><td class="id-cell">38</td><td class="cmd-cell">Mirror Low Res</td><td class="desc-cell">Mirroring hemat kuota untuk koneksi sinyal lemah.</td><td><span class="badge bg-global">PRO</span></td></tr>
+            <tr><td class="id-cell">39</td><td class="cmd-cell">Stop mirroring</td><td class="desc-cell">Hentikan semua proses pemantauan layar.</td><td><span class="badge bg-global">SYSTEM</span></td></tr>
+            <tr><td class="id-cell">40</td><td class="cmd-cell">Show sessions</td><td class="desc-cell">Lihat daftar perangkat yang sedang terbuka mirror-nya.</td><td><span class="badge bg-global">SYSTEM</span></td></tr>
+            <tr><td class="id-cell">41</td><td class="cmd-cell">No-Control mode</td><td class="desc-cell">Pantau layar tanpa kemampuan menggerakkan mouse.</td><td><span class="badge bg-global">STEALTH</span></td></tr>
+            <tr><td class="id-cell">42</td><td class="cmd-cell">Mirror + Record</td><td class="desc-cell">Pantau layar sekaligus rekam otomatis ke Dashboard.</td><td><span class="badge bg-global">GLOBAL</span></td></tr>
+            <tr><td class="id-cell">43</td><td class="cmd-cell">Sync Display</td><td class="desc-cell">Sinkronisasi tombol dashboard dengan rasio layar HP.</td><td><span class="badge bg-global">SYSTEM</span></td></tr>
+        </table>
+
+        <!-- CATEGORY: WIFI & NET -->
+        <div class="section-title">05. WIFI & NET</div>
+        <table>
+            <tr><th class="id-cell">#ID</th><th class="cmd-cell">PERINTAH</th><th class="desc-cell">KEGUNAAN & DETAIL OPERASIONAL</th><th class="sys-cell">STATUS</th></tr>
+            <tr><td class="id-cell">46</td><td class="cmd-cell">Scan WiFi</td><td class="desc-cell">Lihat daftar WiFi yang ada di sekitar HP target.</td><td><span class="badge bg-global">SCAN</span></td></tr>
+            <tr><td class="id-cell">47</td><td class="cmd-cell">Connect SSID</td><td class="desc-cell">Paksa HP target tersambung ke WiFi tertentu.</td><td><span class="badge bg-global">GLOBAL</span></td></tr>
+            <tr><td class="id-cell">48</td><td class="cmd-cell">Set static IP</td><td class="desc-cell">Konfigurasi IP tetap untuk kestabilan koneksi target.</td><td><span class="badge bg-root">ROOT</span></td></tr>
+            <tr><td class="id-cell">49</td><td class="cmd-cell">Signal Hub</td><td class="desc-cell">Kuatkan sinyal ADB WiFi di HP target.</td><td><span class="badge bg-global">GLOBAL</span></td></tr>
+            <tr><td class="id-cell">50</td><td class="cmd-cell">WiFi Disable</td><td class="desc-cell">Putus total koneksi internet WiFi HP target.</td><td><span class="badge bg-global">GLOBAL</span></td></tr>
+            <tr><td class="id-cell">51</td><td class="cmd-cell">Netstat</td><td class="desc-cell">Lihat traffic masuk-keluar di HP target (IP connections).</td><td><span class="badge bg-global">GLOBAL</span></td></tr>
+            <tr><td class="id-cell">52</td><td class="cmd-cell">Toggle Proxy</td><td class="desc-cell">Pasang/Lepas Proxy untuk menyadap traffic data.</td><td><span class="badge bg-global">GLOBAL</span></td></tr>
+            <tr><td class="id-cell">53</td><td class="cmd-cell">Check Public IP</td><td class="desc-cell">Cek lokasi provider dan IP asli HP target.</td><td><span class="badge bg-global">GLOBAL</span></td></tr>
+            <tr><td class="id-cell">54</td><td class="cmd-cell">WiFi Settings</td><td class="desc-cell">Buka menu pengaturan WiFi di layar HP target.</td><td><span class="badge bg-global">GLOBAL</span></td></tr>
+        </table>
+
+        <!-- CATEGORY: SPY & SEC -->
+        <div class="section-title">06. SPY & SEC</div>
+        <table>
+            <tr><th class="id-cell">#ID</th><th class="cmd-cell">PERINTAH</th><th class="desc-cell">KEGUNAAN & DETAIL OPERASIONAL</th><th class="sys-cell">STATUS</th></tr>
+            <tr><td class="id-cell">70</td><td class="cmd-cell">Security Scan</td><td class="desc-cell">Cari aplikasi stalker/antivirus di HP target.</td><td><span class="badge bg-global">GLOBAL</span></td></tr>
+            <tr><td class="id-cell">71</td><td class="cmd-cell">Malware Purge</td><td class="desc-cell">Hapus aplikasi mencurigakan selain SPY KILLER.</td><td><span class="badge bg-global">GLOBAL</span></td></tr>
+            <tr><td class="id-cell">72</td><td class="cmd-cell">Battery Health</td><td class="desc-cell">Cek status baterai target untuk estimasi operasi.</td><td><span class="badge bg-global">GLOBAL</span></td></tr>
+            <tr><td class="id-cell">73</td><td class="cmd-cell">Memory Stats</td><td class="desc-cell">Cek sisa RAM dan memori penyimpanan target.</td><td><span class="badge bg-global">GLOBAL</span></td></tr>
+            <tr><td class="id-cell">74</td><td class="cmd-cell">CPU Load</td><td class="desc-cell">Uji apakah HP target sedang berat/panas.</td><td><span class="badge bg-global">GLOBAL</span></td></tr>
+            <tr><td class="id-cell">75</td><td class="cmd-cell">Spy Rear Cam</td><td class="desc-cell">Foto diam-diam lewat kamera belakang (Real Lens).</td><td><span class="badge bg-stealth">STEALTH</span></td></tr>
+            <tr><td class="id-cell">76</td><td class="cmd-cell">Audio Monitor</td><td class="desc-cell">Sadap suara mikrofon secara real-time.</td><td><span class="badge bg-stealth">STEALTH</span></td></tr>
+            <tr><td class="id-cell">77</td><td class="cmd-cell">Mirror + Audio</td><td class="desc-cell">Mirroring layar sekaligus sadap suara HP target.</td><td><span class="badge bg-stealth">STEALTH</span></td></tr>
+            <tr><td class="id-cell">78</td><td class="cmd-cell">Spy Front Cam</td><td class="desc-cell">Foto diam-diam wajah target (Real Lens).</td><td><span class="badge bg-stealth">STEALTH</span></td></tr>
+            <tr><td class="id-cell">121</td><td class="cmd-cell">Spy Front Video</td><td class="desc-cell">Rekam video wajah target tanpa notifikasi.</td><td><span class="badge bg-stealth">STEALTH</span></td></tr>
+        </table>
+
+        <!-- CATEGORY: ADVANCED -->
+        <div class="section-title">07. ADVANCED</div>
+        <table>
+            <tr><th class="id-cell">#ID</th><th class="cmd-cell">PERINTAH</th><th class="desc-cell">KEGUNAAN & DETAIL OPERASIONAL</th><th class="sys-cell">STATUS</th></tr>
+            <tr><td class="id-cell">80</td><td class="cmd-cell">ADB TCP/IP 5555</td><td class="desc-cell">Buka port 5555 untuk akses nirkabel (Wireless).</td><td><span class="badge bg-global">GLOBAL</span></td></tr>
+            <tr><td class="id-cell">81</td><td class="cmd-cell">Re-Connect Hub</td><td class="desc-cell">Paksa koneksi ulang ke IP target yang terputus.</td><td><span class="badge bg-global">GLOBAL</span></td></tr>
+            <tr><td class="id-cell">82</td><td class="cmd-cell">Grant All Perms</td><td class="desc-cell">Berikan semua izin (Mic, Cam, GPS, Storage) paksa.</td><td><span class="badge bg-global">GLOBAL</span></td></tr>
+            <tr><td class="id-cell">83</td><td class="cmd-cell">Check SU Root</td><td class="desc-cell">Cek apakah device sudah memiliki ijin SuperUser.</td><td><span class="badge bg-global">GLOBAL</span></td></tr>
+            <tr><td class="id-cell">84</td><td class="cmd-cell">Thermal Status</td><td class="desc-cell">Monitor suhu CPU agar tidak overheat saat penyadapan.</td><td><span class="badge bg-global">GLOBAL</span></td></tr>
+            <tr><td class="id-cell">85</td><td class="cmd-cell">Dump UI Tree</td><td class="desc-cell">Ambil data teks yang ada di layar (Data Scraping).</td><td><span class="badge bg-global">GLOBAL</span></td></tr>
+            <tr><td class="id-cell">86</td><td class="cmd-cell">Key HOME</td><td class="desc-cell">Simulasi tekan tombol Beranda.</td><td><span class="badge bg-global">INPUT</span></td></tr>
+            <tr><td class="id-cell">87</td><td class="cmd-cell">Key BACK</td><td class="desc-cell">Simulasi tekan tombol Kembali.</td><td><span class="badge bg-global">INPUT</span></td></tr>
+            <tr><td class="id-cell">88</td><td class="cmd-cell">Key POWER</td><td class="desc-cell">Simulasi kunci/buka layar.</td><td><span class="badge bg-global">INPUT</span></td></tr>
+            <tr><td class="id-cell">89</td><td class="cmd-cell">Wake Device</td><td class="desc-cell">Bangunkan HP target ke kondisi layar menyala.</td><td><span class="badge bg-global">INPUT</span></td></tr>
+            <tr><td class="id-cell">122</td><td class="cmd-cell">Volume Boost MAX</td><td class="desc-cell">Paksa volume ke level maksimal (Terror mode).</td><td><span class="badge bg-global">GLOBAL</span></td></tr>
+        </table>
+
+        <!-- CATEGORY: GLOBAL ADMIN -->
+        <div class="section-title">08. GLOBAL ADMIN</div>
+        <table>
+            <tr><th class="id-cell">#ID</th><th class="cmd-cell">PERINTAH</th><th class="desc-cell">KEGUNAAN & DETAIL OPERASIONAL</th><th class="sys-cell">STATUS</th></tr>
+            <tr><td class="id-cell">90</td><td class="cmd-cell">Shadow Mesh</td><td class="desc-cell">Aktifkan akses Dashboard dari internet publik.</td><td><span class="badge bg-global">CORE</span></td></tr>
+            <tr><td class="id-cell">91</td><td class="cmd-cell">Global Mesh</td><td class="desc-cell">Sinkronisasi IP Global Mesh (Tailscale).</td><td><span class="badge bg-global">CORE</span></td></tr>
+            <tr><td class="id-cell">120</td><td class="cmd-cell">GPS_RADAR_MAPS</td><td class="desc-cell">Lihat lokasi HP di peta dunia secara real-time.</td><td><span class="badge bg-global">GLOBAL</span></td></tr>
+            <tr><td class="id-cell">92</td><td class="cmd-cell">ADB Version</td><td class="desc-cell">Cek integritas database ADB engine.</td><td><span class="badge bg-global">SYSTEM</span></td></tr>
+            <tr><td class="id-cell">93</td><td class="cmd-cell">System Dump</td><td class="desc-cell">Ambil laporan audit sistem Android secara total.</td><td><span class="badge bg-global">GLOBAL</span></td></tr>
+            <tr><td class="id-cell">94</td><td class="cmd-cell">Netmaker Fleet</td><td class="desc-cell">Scan seluruh armada dalam satu subnet IP.</td><td><span class="badge bg-global">MULTI</span></td></tr>
+            <tr><td class="id-cell">107</td><td class="cmd-cell">HUNT PORT (DEEP)</td><td class="desc-cell">Mode memburu port nirkabel di target (Deep scan).</td><td><span class="badge bg-global">SCAN</span></td></tr>
+            <tr><td class="id-cell">96</td><td class="cmd-cell">Check SU Role</td><td class="desc-cell">Status UID aplikasi di HP (Root/User).</td><td><span class="badge bg-global">SYSTEM</span></td></tr>
+            <tr><td class="id-cell">97</td><td class="cmd-cell">Active Tunnels</td><td class="desc-cell">Status terowongan Cloudflared yang aktif.</td><td><span class="badge bg-global">SYSTEM</span></td></tr>
+            <tr><td class="id-cell">98</td><td class="cmd-cell">Reload Dash</td><td class="desc-cell">Muat ulang seluruh panel Dashboard.</td><td><span class="badge bg-global">SYSTEM</span></td></tr>
+            <tr><td class="id-cell">99</td><td class="cmd-cell">EMERGENCY RESET</td><td class="desc-cell">Matikan semua ADB server untuk kondisi darurat.</td><td><span class="badge bg-global">SYSTEM</span></td></tr>
+        </table>
+
+        <!-- CATEGORY: SURVEILLANCE & STEALTH -->
+        <div class="section-title">09. SURVEILLANCE & STEALTH</div>
+        <table>
+            <tr><th class="id-cell">#ID</th><th class="cmd-cell">PERINTAH</th><th class="desc-cell">KEGUNAAN & DETAIL OPERASIONAL</th><th class="sys-cell">STATUS</th></tr>
+            <tr><td class="id-cell">101</td><td class="cmd-cell">SPY LINK PROTOCOL</td><td class="desc-cell">Generate Link jebakan untuk mengambil alih HP.</td><td><span class="badge bg-stealth">STEALTH</span></td></tr>
+            <tr><td class="id-cell">110</td><td class="cmd-cell">PASSIVE RADAR</td><td class="desc-cell">Sniffing jaringan WiFi tanpa terditeksi.</td><td><span class="badge bg-stealth">STEALTH</span></td></tr>
+            <tr><td class="id-cell">66</td><td class="cmd-cell">SPY_OVERLORD</td><td class="desc-cell">Injeksi perintah ke Kernel Android (High Risk).</td><td><span class="badge bg-root">ROOT</span></td></tr>
+            <tr><td class="id-cell">104</td><td class="cmd-cell">MASS_FLEET_COMMAND</td><td class="desc-cell">Kontrol tak terbatas ke seluruh armada sekaligus.</td><td><span class="badge bg-root">ROOT</span></td></tr>
+            <tr><td class="id-cell">100</td><td class="cmd-cell">Magisk DB Inject</td><td class="desc-cell">Loloskan izin root secara diam-diam (Auto-allow).</td><td><span class="badge bg-root">ROOT</span></td></tr>
+            <tr><td class="id-cell">102</td><td class="cmd-cell">Perpetual Link</td><td class="desc-cell">Backdoor abadi (Tidak hilang saat HP di-reset).</td><td><span class="badge bg-root">ROOT</span></td></tr>
+            <tr><td class="id-cell">103</td><td class="cmd-cell">Hide Root Trace</td><td class="desc-cell">Sembunyikan jejak penyadapan dari sistem.</td><td><span class="badge bg-stealth">STEALTH</span></td></tr>
+        </table>
+
+        <!-- CATEGORY: MAINTENANCE -->
+        <div class="section-title">10. MAINTENANCE</div>
+        <table>
+            <tr><th class="id-cell">#ID</th><th class="cmd-cell">PERINTAH</th><th class="desc-cell">KEGUNAAN & DETAIL OPERASIONAL</th><th class="sys-cell">STATUS</th></tr>
+            <tr><td class="id-cell">105</td><td class="cmd-cell">NUCLEAR_PURGE</td><td class="desc-cell">Hapus semua data intelijen di Dashboard dan HP.</td><td><span class="badge bg-root">DANGER</span></td></tr>
+            <tr><td class="id-cell">95</td><td class="cmd-cell">Clean Temp Files</td><td class="desc-cell">Bersihkan file cache screenshot/video di PC.</td><td><span class="badge bg-global">SYSTEM</span></td></tr>
+        </table>
+
+        <!-- CATEGORY: ENHANCED v2.9.5 -->
+        <div class="section-title">11. ENHANCED v2.9.5</div>
+        <table>
+            <tr><th class="id-cell">#ID</th><th class="cmd-cell">PERINTAH</th><th class="desc-cell">KEGUNAAN & DETAIL OPERASIONAL</th><th class="sys-cell">STATUS</th></tr>
+            <tr><td class="id-cell">130</td><td class="cmd-cell">Multi-Fleet Control</td><td class="desc-cell">Kirim perintah paralel ke seluruh daftar target.</td><td><span class="badge bg-global">MULTI</span></td></tr>
+            <tr><td class="id-cell">131</td><td class="cmd-cell">Persistent Backdoor</td><td class="desc-cell">Pertahankan port 5555 menyala meski HP reboot.</td><td><span class="badge bg-root">ROOT</span></td></tr>
+            <tr><td class="id-cell">132</td><td class="cmd-cell">WebRTC Stream</td><td class="desc-cell">Visonic stream latensi 15ms via Global Tunnel.</td><td><span class="badge bg-global">GLOBAL</span></td></tr>
+            <tr><td class="id-cell">133</td><td class="cmd-cell">Fingerprint Bypass</td><td class="desc-cell">Simulasi biomatrik untuk buka kunci HP target.</td><td><span class="badge bg-root">ROOT</span></td></tr>
+        </table>
+
+        <a href="#" class="save-btn" onclick="window.print()">[ SIMPAN SEBAGAI PDF ]</a>
+    </div>
+
+    <footer>
+        SPY KILLER PRO v2.9.5 // SYNC STATUS: OK // OPERATIONAL MANUAL // 2026-04-08
+    </footer>
+</body>
+</html>

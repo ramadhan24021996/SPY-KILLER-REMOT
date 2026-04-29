@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <title>SPY KILLER PRO v2.9.2 — Panduan Lengkap</title>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@700;900&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* BACKGROUND WATERMARK */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80%;
+            height: 80%;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50,10 Q60,5 70,10 T80,30 T60,50 T40,70 T20,90 Q10,95 5,80 T20,60 T50,10 Z' fill='none' stroke='%2300ff41' stroke-width='0.5' opacity='0.1'/%3E%3Cellipse cx='50' cy='30' rx='10' ry='15' fill='none' stroke='%2300ff41' stroke-width='0.5' opacity='0.1'/%3E%3Cpath d='M30,40 Q10,50 20,70 M70,40 Q90,50 80,70' fill='none' stroke='%2300ff41' stroke-width='0.5' opacity='0.1'/%3E%3C/svg%3E") no-repeat center center;
+            background-size: contain;
+            opacity: 0.15;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        body {
+            background: #000e00;
+            color: #00ff41;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 10pt;
+            line-height: 1.6;
+            padding: 15mm 16mm;
+        }
+
+        /* PRINT BUTTON */
+        .print-btn {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: rgba(0, 255, 65, 0.1);
+            border: 1px solid #00ff41;
+            color: #00ff41;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 9pt;
+            letter-spacing: 2px;
+            padding: 12px 22px;
+            cursor: pointer;
+            border-radius: 3px;
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.3);
+            z-index: 999;
+            transition: all 0.2s;
+        }
+
+        .print-btn:hover {
+            background: rgba(0, 255, 65, 0.22);
+            box-shadow: 0 0 35px rgba(0, 255, 65, 0.5);
+        }
+
+        /* HEADER */
+        .doc-header {
+            border: 1px solid rgba(0, 255, 65, 0.6);
+            padding: 16px 22px 14px;
+            margin-bottom: 18px;
+            position: relative;
+            background: rgba(0, 25, 0, 0.6);
+        }
+
+        .doc-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00ff41, transparent);
+        }
+
+        .doc-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 14px;
+            height: 14px;
+            border-right: 1px solid #00ff41;
+            border-bottom: 1px solid #00ff41;
+        }
+
+        .doc-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 20pt;
+            font-weight: 900;
+            letter-spacing: 4px;
+            color: #00ff41;
+            text-shadow: 0 0 14px #00ff41;
+        }
+
+        .doc-sub {
+            font-size: 8pt;
+            color: #00aa2a;
+            letter-spacing: 3px;
+            margin-top: 4px;
+        }
+
+        .doc-meta {
+            margin-top: 10px;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            font-size: 7.5pt;
+            color: #00aa2a;
+            border-top: 1px solid rgba(0, 255, 65, 0.2);
+            padding-top: 8px;
+        }
+
+        .meta-badge {
+            border: 1px solid rgba(0, 255, 65, 0.3);
+            padding: 2px 8px;
+            border-radius: 2px;
+            background: rgba(0, 255, 65, 0.05);
+        }
+
+        .meta-badge.green {
+            border-color: #00ff41;
+            color: #00ff41;
+        }
+
+        /* STATUS GRID */
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .status-card {
+            border: 1px solid rgba(0, 255, 65, 0.3);
+            padding: 8px 10px;
+            background: rgba(0, 255, 65, 0.03);
+            position: relative;
+        }
+
+        .status-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #00ff41, transparent);
+        }
+
+        .status-card .sc-label {
+            font-size: 6.5pt;
+            color: #00aa2a;
+            letter-spacing: 1px;
+            margin-bottom: 3px;
+        }
+
+        .status-card .sc-val {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 7pt;
+            color: #00ff41;
+            letter-spacing: 1px;
+        }
+
+        .status-card .sc-dot {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #00ff41;
+            margin-right: 5px;
+            box-shadow: 0 0 5px #00ff41;
+        }
+
+        /* INTRO BOX */
+        .intro-box {
+            border: 1px solid rgba(0, 255, 65, 0.3);
+            border-left: 3px solid #00ff41;
+            padding: 10px 14px;
+            margin-bottom: 16px;
+            background: rgba(0, 255, 65, 0.02);
+            font-size: 8.5pt;
+            color: #00cc33;
+        }
+
+        .intro-box b {
+            color: #00ff41;
+        }
+
+        /* SECTION */
+        .section {
+            margin-bottom: 18px;
+            page-break-inside: avoid;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 8.5pt;
+            font-weight: 700;
+            letter-spacing: 3px;
+            color: #00ff41;
+            background: rgba(0, 255, 65, 0.07);
+            border: 1px solid rgba(0, 255, 65, 0.35);
+            border-left: 3px solid #00ff41;
+            padding: 6px 12px;
+            margin-bottom: 8px;
+        }
+
+        /* TABLE */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 8pt;
+        }
+
+        thead tr {
+            background: rgba(0, 255, 65, 0.1);
+        }
+
+        thead th {
+            padding: 5px 8px;
+            text-align: left;
+            color: #00ff41;
+            font-size: 7pt;
+            letter-spacing: 1.5px;
+            border: 1px solid rgba(0, 255, 65, 0.2);
+        }
+
+        tbody tr:nth-child(even) {
+            background: rgba(0, 255, 65, 0.025);
+        }
+
+        tbody td {
+            padding: 4px 8px;
+            border: 1px solid rgba(0, 255, 65, 0.1);
+            color: #00cc33;
+            vertical-align: top;
+        }
+
+        tbody td:first-child {
+            color: #00ff41;
+            font-weight: bold;
+            text-align: center;
+            white-space: nowrap;
+            width: 32px;
+        }
+
+        tbody td:nth-child(2) {
+            color: #00ff41;
+            white-space: nowrap;
+            width: 155px;
+        }
+
+        /* TAGS */
+        .tag {
+            font-size: 6.5pt;
+            padding: 1px 4px;
+            border-radius: 2px;
+            vertical-align: middle;
+            margin-left: 3px;
+        }
+
+        .tag-input {
+            background: rgba(0, 255, 65, 0.12);
+            border: 1px solid rgba(0, 255, 65, 0.4);
+            color: #00ff41;
+        }
+
+        .tag-spy {
+            background: rgba(255, 30, 30, 0.1);
+            border: 1px solid rgba(255, 30, 30, 0.4);
+            color: #ff5555;
+        }
+
+        .tag-new {
+            background: rgba(0, 180, 255, 0.1);
+            border: 1px solid rgba(0, 180, 255, 0.4);
+            color: #00aaff;
+        }
+
+        /* NOTES GRID */
+        .notes-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .note-box {
+            border: 1px solid rgba(0, 255, 65, 0.3);
+            padding: 10px 12px;
+            font-size: 8pt;
+            background: rgba(0, 255, 65, 0.02);
+            position: relative;
+        }
+
+        .note-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, currentColor, transparent);
+            opacity: 0.5;
+        }
+
+        .note-box.danger {
+            border-color: rgba(255, 50, 50, 0.4);
+            background: rgba(255, 30, 30, 0.03);
+            color: #ff6666;
+        }
+
+        .note-box.tip {
+            border-color: rgba(0, 180, 255, 0.3);
+            background: rgba(0, 180, 255, 0.02);
+            color: #00aad4;
+        }
+
+        .note-box.gold {
+            border-color: rgba(255, 200, 0, 0.3);
+            background: rgba(255, 200, 0, 0.02);
+            color: #ccaa00;
+        }
+
+        .note-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 6.5pt;
+            letter-spacing: 2px;
+            margin-bottom: 6px;
+            color: inherit;
+        }
+
+        .note-box p,
+        .note-box li {
+            color: inherit;
+            line-height: 1.75;
+        }
+
+        .note-box b {
+            color: #00ff41;
+        }
+
+        .note-box.tip b {
+            color: #00ccff;
+        }
+
+        .note-box.gold b {
+            color: #ffcc00;
+        }
+
+        .note-box.danger b {
+            color: #ff4444;
+        }
+
+        ol {
+            padding-left: 15px;
+        }
+
+        ol li {
+            margin-bottom: 3px;
+        }
+
+        /* ARCH BOX */
+        .arch-box {
+            border: 1px solid rgba(0, 255, 65, 0.25);
+            padding: 12px 16px;
+            margin: 16px 0;
+            background: rgba(0, 255, 65, 0.02);
+            font-size: 8pt;
+            color: #00cc33;
+            font-family: 'Share Tech Mono', monospace;
+            white-space: pre;
+            line-height: 1.8;
+        }
+
+        /* FOOTER */
+        .doc-footer {
+            margin-top: 20px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(0, 255, 65, 0.25);
+            font-size: 7pt;
+            color: #005515;
+            display: flex;
+            justify-content: space-between;
+            letter-spacing: 1px;
+        }
+
+        @media print {
+            body {
+                background: #000e00 !important;
+                color: #00ff41 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .print-btn {
+                display: none;
+            }
+
+            .section {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <button class="print-btn" onclick="window.print()">⬇ SAVE AS PDF</button>
+
+    <!-- HEADER -->
+    <div class="doc-header">
+        <div class="doc-title">SPY KILLER PRO v2.9.2</div>
+        <div class="doc-sub">PANDUAN LENGKAP QUICK ACTION // 122 COMMANDS REFERENCE MANUAL — EDISI TAILSCALE</div>
+        <div class="doc-meta">
+            <span class="meta-badge green">● VERSI: 2.9.2-PRO (SPY KILLER)</span>
+            <span class="meta-badge">TANGGAL: 04 APRIL 2026</span>
+            <span class="meta-badge">PLATFORM: WINDOWS + ANDROID 11+</span>
+            <span class="meta-badge">BACKEND: PYTHON (FLASK) + ADB</span>
+            <span class="meta-badge">NETWORK: USB / WIFI / TAILSCALE</span>
+        </div>
+    </div>
+
+    <!-- STATUS GRID -->
+    <div class="status-grid">
+        <div class="status-card">
+            <div class="sc-label">SISTEM</div>
+            <div class="sc-val"><span class="sc-dot"></span>FULLY OPERATIONAL</div>
+        </div>
+        <div class="status-card">
+            <div class="sc-label">PERINTAH</div>
+            <div class="sc-val"><span class="sc-dot"></span>104+ AKTIF</div>
+        </div>
+        <div class="status-card">
+            <div class="sc-label">TAILSCALE</div>
+            <div class="sc-val"><span class="sc-dot"></span>TERINTEGRASI</div>
+        </div>
+        <div class="status-card">
+            <div class="sc-label">MOBILE ACCESS</div>
+            <div class="sc-val"><span class="sc-dot"></span>RESPONSIVE</div>
+        </div>
+        <div class="status-card">
+            <div class="sc-label">SPY CAM</div>
+            <div class="sc-val"><span class="sc-dot"></span>FRONT + REAR</div>
+        </div>
+        <div class="status-card">
+            <div class="sc-label">SCREEN MIRROR</div>
+            <div class="sc-val"><span class="sc-dot"></span>SCRCPY PRO</div>
+        </div>
+        <div class="status-card">
+            <div class="sc-label">FLEET HISTORY</div>
+            <div class="sc-val"><span class="sc-dot"></span>AUTO BOOKMARK</div>
+        </div>
+        <div class="status-card">
+            <div class="sc-label">MESH RADAR</div>
+            <div class="sc-val"><span class="sc-dot"></span>AUTO-CONNECT</div>
+        </div>
+    </div>
+
+    <!-- INTRO -->
+    <div class="intro-box">
+        <b>CARA PAKAI:</b> Klik tombol nomor di Dashboard, atau ketik nomor perintah di kotak input lalu tekan
+        <b>EXECUTE</b>.<br>
+        <span class="tag tag-input">[INPUT]</span> = sistem meminta data tambahan sebelum perintah dijalankan. &nbsp;
+        <span class="tag tag-spy">[SPY]</span> = fitur sensitif, hanya gunakan pada perangkat milik sendiri. &nbsp;
+        <span class="tag tag-new">[BARU]</span> = fitur yang ditambahkan di versi 2.7.
+    </div>
+
+    <!-- SECTION 1 -->
+    <div class="section">
+        <div class="section-title">📟 01 // DEVICE MANAGEMENT — CMD #1 SAMPAI #9</div>
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>NAMA PERINTAH</th>
+                    <th>KEGUNAAN DETAIL</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>List Devices</td>
+                    <td>Menampilkan semua perangkat yang terhubung (USB & WiFi/TCP). <b>Jalankan ini pertama kali setiap
+                            sesi!</b></td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Connect WiFi (IP) <span class="tag tag-input">[INPUT: IP]</span></td>
+                    <td>Menyambungkan HP via WiFi/TCP. Masukkan IP HP lokal atau IP Tailscale (100.x.x.x). HP & PC harus
+                        bisa saling berkomunikasi</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Disconnect Device</td>
+                    <td>Memutuskan koneksi perangkat aktif. Hanya efektif untuk koneksi WiFi/IP. Koneksi USB hanya bisa
+                        diputus secara fisik</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>Device Info</td>
+                    <td>Menampilkan nama model HP yang sedang terhubung (ro.product.model)</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>Restart ADB</td>
+                    <td><b>Hard reset ADB Server</b> (kill + start ulang). Gunakan jika HP tidak terdeteksi, muncul
+                        error Timeout, atau koneksi macet</td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td>Check Connection</td>
+                    <td>Mengecek status koneksi ADB saat ini secara real-time (online / offline / unauthorized)</td>
+                </tr>
+                <tr>
+                    <td>7</td>
+                    <td>Execute Shell <span class="tag tag-input">[INPUT: Cmd]</span></td>
+                    <td>Menjalankan perintah shell bebas langsung di HP — setara terminal yang berjalan di dalam HP</td>
+                </tr>
+                <tr>
+                    <td>8</td>
+                    <td>Device Logcat</td>
+                    <td>Mengambil 50 baris log sistem terakhir dari HP untuk keperluan debug atau monitoring error</td>
+                </tr>
+                <tr>
+                    <td>9</td>
+                    <td>Reboot Phone</td>
+                    <td>Me-reboot HP dari jarak jauh secara paksa dan instan</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- SECTION 2 -->
+    <div class="section">
+        <div class="section-title">📦 02 // APP MANAGEMENT — CMD #10 SAMPAI #18</div>
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>NAMA PERINTAH</th>
+                    <th>KEGUNAAN DETAIL</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>10</td>
+                    <td>Install APK <span class="tag tag-input">[INPUT: Path]</span></td>
+                    <td>Menginstal file APK dari komputer ke HP. Masukkan path lengkap file .apk (cth: C:\file.apk)</td>
+                </tr>
+                <tr>
+                    <td>11</td>
+                    <td>Uninstall APK <span class="tag tag-input">[INPUT: Package]</span></td>
+                    <td>Menghapus aplikasi. Masukkan nama package (cth: com.whatsapp, com.instagram.android)</td>
+                </tr>
+                <tr>
+                    <td>12</td>
+                    <td>List Packages</td>
+                    <td>Menampilkan semua aplikasi pihak ketiga yang terinstal di HP</td>
+                </tr>
+                <tr>
+                    <td>13</td>
+                    <td>Package Dump <span class="tag tag-input">[INPUT: Package]</span></td>
+                    <td>Menampilkan info detail sebuah aplikasi: versi, permission, aktivitas, layanan yang berjalan
+                    </td>
+                </tr>
+                <tr>
+                    <td>14</td>
+                    <td>Clear Cache <span class="tag tag-input">[INPUT: Package]</span></td>
+                    <td>Menghapus seluruh data & cache aplikasi — setara "Hapus Data" di pengaturan HP</td>
+                </tr>
+                <tr>
+                    <td>15</td>
+                    <td>Force Stop <span class="tag tag-input">[INPUT: Package]</span></td>
+                    <td>Memaksa menutup aplikasi yang sedang berjalan di background</td>
+                </tr>
+                <tr>
+                    <td>16</td>
+                    <td>Launch App <span class="tag tag-input">[INPUT: Package]</span></td>
+                    <td>Membuka / menjalankan aplikasi dari jarak jauh tanpa menyentuh HP</td>
+                </tr>
+                <tr>
+                    <td>17</td>
+                    <td>Backup App</td>
+                    <td>Membuat backup data aplikasi ke komputer</td>
+                </tr>
+                <tr>
+                    <td>18</td>
+                    <td>Batch Install</td>
+                    <td>Menginstal beberapa APK sekaligus secara massal</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- SECTION 3 -->
+    <div class="section">
+        <div class="section-title">📂 03 // FILE OPERATIONS — CMD #19 SAMPAI #27</div>
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>NAMA PERINTAH</th>
+                    <th>KEGUNAAN DETAIL</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>19</td>
+                    <td>Quick Screenshot</td>
+                    <td>Mengambil screenshot layar HP dan otomatis menyimpannya ke folder komputer</td>
+                </tr>
+                <tr>
+                    <td>20</td>
+                    <td>Record 15s</td>
+                    <td>Merekam layar HP selama 15 detik — file disimpan ke /sdcard/ HP</td>
+                </tr>
+                <tr>
+                    <td>21</td>
+                    <td>Burst Capture</td>
+                    <td>Mengambil banyak screenshot layar secara berturut-turut (mode burst)</td>
+                </tr>
+                <tr>
+                    <td>22</td>
+                    <td>Push File <span class="tag tag-input">[INPUT: Path PC]</span></td>
+                    <td>Mengirimkan file dari komputer ke folder /sdcard/ di HP</td>
+                </tr>
+                <tr>
+                    <td>23</td>
+                    <td>Pull File <span class="tag tag-input">[INPUT: Nama file]</span></td>
+                    <td>Mengunduh file dari /sdcard/ HP ke folder aktif komputer</td>
+                </tr>
+                <tr>
+                    <td>24</td>
+                    <td>List File Paths</td>
+                    <td>Menampilkan seluruh isi folder /sdcard/ HP secara rekursif</td>
+                </tr>
+                <tr>
+                    <td>25</td>
+                    <td>Create Folder <span class="tag tag-input">[INPUT: Nama]</span></td>
+                    <td>Membuat folder baru di /sdcard/ HP dari jarak jauh</td>
+                </tr>
+                <tr>
+                    <td>26</td>
+                    <td>Remove Folder <span class="tag tag-input">[INPUT: Nama]</span></td>
+                    <td>Menghapus folder dari /sdcard/ HP secara permanen — <b>hati-hati!</b></td>
+                </tr>
+                <tr>
+                    <td>27</td>
+                    <td>Backup sdcard</td>
+                    <td>Melakukan backup lengkap seluruh isi sdcard dari HP ke komputer</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- SECTION 4 -->
+    <div class="section">
+        <div class="section-title">🖥️ 04 // SCREEN SHARING — CMD #37 SAMPAI #43</div>
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>NAMA PERINTAH</th>
+                    <th>KEGUNAAN DETAIL</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>37</td>
+                    <td>Screen Mirror PRO</td>
+                    <td>Mirroring layar HP di komputer — resolusi 800px, bitrate 1Mbps, kontrol penuh (sentuh, ketik,
+                        swipe)</td>
+                </tr>
+                <tr>
+                    <td>38</td>
+                    <td>Mirror Low Res</td>
+                    <td>Mirroring kualitas rendah (480px, 512kbps) — cocok untuk koneksi lambat / via Tailscale / Ngrok
+                    </td>
+                </tr>
+                <tr>
+                    <td>39</td>
+                    <td>Stop Mirroring</td>
+                    <td>Menghentikan dan menutup semua sesi scrcpy yang sedang aktif</td>
+                </tr>
+                <tr>
+                    <td>40</td>
+                    <td>Show Sessions</td>
+                    <td>Menampilkan informasi sesi mirroring yang aktif saat ini</td>
+                </tr>
+                <tr>
+                    <td>41</td>
+                    <td>No-Control Mode</td>
+                    <td>Mirroring layar HP tanpa kemampuan kontrol — hanya sebagai monitor (view only)</td>
+                </tr>
+                <tr>
+                    <td>42</td>
+                    <td>Mirror + Record</td>
+                    <td>Mirroring layar HP sekaligus merekam hasilnya ke file .mp4 di komputer</td>
+                </tr>
+                <tr>
+                    <td>43</td>
+                    <td>Sync Display</td>
+                    <td>Sinkronisasi tampilan layar HP ke komputer</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- SECTION 5 -->
+    <div class="section">
+        <div class="section-title">📡 05 // WIFI & NETWORK — CMD #46 SAMPAI #54</div>
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>NAMA PERINTAH</th>
+                    <th>KEGUNAAN DETAIL</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>46</td>
+                    <td>Scan WiFi</td>
+                    <td>Menampilkan daftar semua jaringan WiFi yang tersedia di sekitar lokasi HP</td>
+                </tr>
+                <tr>
+                    <td>47</td>
+                    <td>Connect SSID <span class="tag tag-input">[INPUT: SSID]</span></td>
+                    <td>Menghubungkan HP ke jaringan WiFi tertentu berdasarkan nama SSID</td>
+                </tr>
+                <tr>
+                    <td>48</td>
+                    <td>Set Static IP</td>
+                    <td>Mengatur konfigurasi IP statis pada antarmuka jaringan HP</td>
+                </tr>
+                <tr>
+                    <td>49</td>
+                    <td>Signal Hub</td>
+                    <td>Menampilkan kekuatan sinyal WiFi (RSSI) yang sedang digunakan HP saat ini</td>
+                </tr>
+                <tr>
+                    <td>50</td>
+                    <td>WiFi Disable</td>
+                    <td>Menonaktifkan WiFi HP dari jarak jauh</td>
+                </tr>
+                <tr>
+                    <td>51</td>
+                    <td>Netstat</td>
+                    <td>Menampilkan semua koneksi jaringan aktif pada HP (port terbuka, koneksi TCP/UDP)</td>
+                </tr>
+                <tr>
+                    <td>52</td>
+                    <td>Toggle Proxy</td>
+                    <td>Mengalihkan atau mengatur pengaturan proxy jaringan pada HP</td>
+                </tr>
+                <tr>
+                    <td>53</td>
+                    <td>Check Public IP</td>
+                    <td>Mengecek alamat IP publik yang sedang digunakan oleh HP</td>
+                </tr>
+                <tr>
+                    <td>54</td>
+                    <td>WiFi Settings</td>
+                    <td>Membuka halaman pengaturan WiFi di HP dari jarak jauh</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- SECTION 6 -->
+    <div class="section">
+        <div class="section-title">🕵️ 06 // SPY & SECURITY — CMD #70 SAMPAI #78</div>
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>NAMA PERINTAH</th>
+                    <th>KEGUNAAN DETAIL</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>70</td>
+                    <td>Security Scan</td>
+                    <td>Memindai status keamanan sistem HP secara menyeluruh</td>
+                </tr>
+                <tr>
+                    <td>71</td>
+                    <td>Malware Purge</td>
+                    <td>Menampilkan seluruh aplikasi pihak ketiga yang terinstal untuk analisis potensi malware/spyware
+                    </td>
+                </tr>
+                <tr>
+                    <td>72</td>
+                    <td>Battery Health</td>
+                    <td>Info detail baterai: level %, status pengisian, suhu (°C), tegangan (mV), teknologi baterai</td>
+                </tr>
+                <tr>
+                    <td>73</td>
+                    <td>Memory Stats</td>
+                    <td>Menampilkan penggunaan RAM HP saat ini: total, used, free, buffers cache</td>
+                </tr>
+                <tr>
+                    <td>74</td>
+                    <td>CPU Load</td>
+                    <td>Menampilkan proses yang berjalan beserta persentase beban CPU secara real-time</td>
+                </tr>
+                <tr>
+                    <td>75</td>
+                    <td>Spy Rear Cam <span class="tag tag-spy">[SPY]</span></td>
+                    <td>✅ <b>BERFUNGSI</b> — Mengaktifkan & streaming kamera BELAKANG HP secara diam-diam via scrcpy
+                    </td>
+                </tr>
+                <tr>
+                    <td>76</td>
+                    <td>Audio Monitor <span class="tag tag-spy">[SPY]</span></td>
+                    <td>Mengaktifkan mikrofon HP untuk monitoring audio jarak jauh tanpa video (scrcpy no-window)</td>
+                </tr>
+                <tr>
+                    <td>77</td>
+                    <td>Mirror + Audio <span class="tag tag-spy">[SPY]</span></td>
+                    <td>Mode scrcpy tanpa video dan jendela — murni audio monitoring via mikrofon HP</td>
+                </tr>
+                <tr>
+                    <td>78</td>
+                    <td>Spy Front Cam <span class="tag tag-spy">[SPY]</span></td>
+                    <td>✅ <b>BERFUNGSI</b> — Mengaktifkan & streaming kamera DEPAN HP secara diam-diam via scrcpy</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- SECTION 7 -->
+    <div class="section">
+        <div class="section-title">⚙️ 07 // ADVANCED CONTROL — CMD #80 SAMPAI #89</div>
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>NAMA PERINTAH</th>
+                    <th>KEGUNAAN DETAIL</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>80</td>
+                    <td>ADB TCP/IP 5555</td>
+                    <td>⚡ <b>WAJIB sebelum cabut USB!</b> Mengaktifkan mode ADB nirkabel di port 5555 agar HP bisa
+                        dikontrol via WiFi/Tailscale</td>
+                </tr>
+                <tr>
+                    <td>81</td>
+                    <td>Re-Connect Hub <span class="tag tag-input">[INPUT: IP]</span></td>
+                    <td>Menyambungkan ulang ke HP via IP — bisa IP WiFi lokal ATAU IP Tailscale (100.x.x.x)</td>
+                </tr>
+                <tr>
+                    <td>82</td>
+                    <td>Grant All Perms</td>
+                    <td>Memberikan semua izin runtime yang diperlukan ke suatu aplikasi secara paksa</td>
+                </tr>
+                <tr>
+                    <td>83</td>
+                    <td>Check SU Root</td>
+                    <td>Mengecek apakah HP sudah di-root dengan mencoba menjalankan perintah superuser</td>
+                </tr>
+                <tr>
+                    <td>84</td>
+                    <td>Thermal Status</td>
+                    <td>Menampilkan status suhu seluruh komponen HP: CPU, GPU, baterai, kulit perangkat</td>
+                </tr>
+                <tr>
+                    <td>85</td>
+                    <td>Dump UI Tree</td>
+                    <td>Membuang struktur tampilan UI yang sedang aktif di layar HP untuk keperluan analisis/automation
+                    </td>
+                </tr>
+                <tr>
+                    <td>86</td>
+                    <td>Key HOME</td>
+                    <td>Mensimulasikan penekanan tombol Home di HP dari jarak jauh (keyevent 3)</td>
+                </tr>
+                <tr>
+                    <td>87</td>
+                    <td>Key BACK</td>
+                    <td>Mensimulasikan penekanan tombol Back di HP dari jarak jauh (keyevent 4)</td>
+                </tr>
+                <tr>
+                    <td>88</td>
+                    <td>Key POWER</td>
+                    <td>Mensimulasikan penekanan tombol Power — menyalakan/mematikan layar (keyevent 26)</td>
+                </tr>
+                <tr>
+                    <td>89</td>
+                    <td>Wake Device</td>
+                    <td>Membangunkan layar HP yang sedang mati atau dalam mode sleep (keyevent 224)</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- SECTION 8 -->
+    <div class="section">
+        <div class="section-title">🌐 08 // GLOBAL ADMIN — CMD #90 SAMPAI #99</div>
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>NAMA PERINTAH</th>
+                    <th>KEGUNAAN DETAIL</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>90</td>
+                    <td>Ngrok Global</td>
+                    <td>Menampilkan URL publik Ngrok yang aktif — untuk akses dashboard dari internet tanpa Tailscale
+                    </td>
+                </tr>
+                <tr>
+                    <td>91</td>
+                    <td>Tailscale IP <span class="tag tag-new">[BARU]</span></td>
+                    <td>Menampilkan IP Tailscale PC dan daftar semua peer perangkat yang terhubung di jaringan Tailscale
+                    </td>
+                </tr>
+                <tr>
+                    <td>92</td>
+                    <td>ADB Version</td>
+                    <td>Menampilkan versi ADB yang sedang digunakan oleh server backend Python</td>
+                </tr>
+                <tr>
+                    <td>93</td>
+                    <td>System Dump</td>
+                    <td>Melakukan dump informasi sistem HP secara lengkap untuk keperluan forensik/analisis mendalam
+                    </td>
+                </tr>
+                <tr>
+                    <td>94</td>
+                    <td>Netmaker Fleet</td>
+                    <td>Menampilkan status seluruh perangkat dalam jaringan mesh Netmaker yang aktif</td>
+                </tr>
+                <tr>
+                    <td>95</td>
+                    <td>Clean Temp</td>
+                    <td>Membersihkan file-file sementara di HP untuk membebaskan ruang penyimpanan</td>
+                </tr>
+                <tr>
+                    <td>96</td>
+                    <td>Superuser Info</td>
+                    <td>Menampilkan informasi akses superuser pada HP yang sudah di-root</td>
+                </tr>
+                <tr>
+                    <td>97</td>
+                    <td>Active Tunnels</td>
+                    <td>Menampilkan semua tunnel yang sedang aktif: VPN, Ngrok, Tailscale</td>
+                </tr>
+                <tr>
+                    <td>98</td>
+                    <td>Reload Dash</td>
+                    <td>Memuat ulang halaman dashboard di browser</td>
+                </tr>
+                <tr>
+                    <td>99</td>
+                    <td>EMERGENCY RESET</td>
+                    <td>Cek cepat status koneksi ADB — langkah darurat pertama jika sistem tidak merespons</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ARCH DIAGRAM -->
+    <div class="section">
+        <div class="section-title">🗺️ 09 // ARSITEKTUR JARINGAN</div>
+        <div class="arch-box"> 📱 HP PENGONTROL (Browser) 📱 HP TARGET (redmi-12-1)
+            │ http://100.x.x.x:5000 │ ADB TCP :5555
+            │ │
+            ╰──────────── TAILSCALE ───────────────╯
+            (Menembus CGNAT/4G/5G)
+            │
+            🖥️ PC WINDOWS — SERVER
+            Python Flask + ADB + scrcpy
+            bat.bat │ server.py │ adb.exe
+            │
+            ┌────────────┴────────────┐
+            │ USB (kabel) │ WiFi (nirkabel)
+            │ koneksi pertama kali │ setelah #80 dijalankan
+            └─────────────────────────┘</div>
+    </div>
+
+    <!-- NOTES -->
+    <div class="notes-grid">
+        <div class="note-box">
+            <div class="note-title">[ URUTAN KONEKSI WIFI YANG BENAR ]</div>
+            <ol>
+                <li>Colok HP ke PC via kabel <b>USB</b></li>
+                <li>Klik <b>#1</b> — pastikan HP terdeteksi dengan status <b>device</b></li>
+                <li>Klik <b>#80</b> — aktifkan ADB nirkabel di port 5555</li>
+                <li>Klik <b>#2</b> — masukkan IP WiFi HP (cek di Pengaturan HP)</li>
+                <li>Cabut kabel USB — HP tetap terhubung via WiFi! ✅</li>
+            </ol>
+        </div>
+        <div class="note-box tip">
+            <div class="note-title">[ KONEKSI VIA TAILSCALE (4G/5G/BEDA JARINGAN) ]</div>
+            <ol>
+                <li>Install <b>Tailscale</b> di PC dan HP Target</li>
+                <li>Login dengan <b>akun yang sama</b> (Google / Microsoft)</li>
+                <li>Aktifkan Tailscale di kedua perangkat</li>
+                <li>Di Dashboard klik tombol <b>[TAILSCALE]</b> di header</li>
+                <li>HP Target muncul → klik <b>[ADB LINK]</b> → terhubung! ✅</li>
+            </ol>
+        </div>
+        <div class="note-box gold">
+            <div class="note-title">[ AKSES DASHBOARD DARI HP PENGONTROL ]</div>
+            <p>Buka browser HP → ketik salah satu alamat:</p>
+            <br>
+            <p><b>WiFi Lokal:</b> http://IP-PC-lokal:5000</p>
+            <p><b>Via Tailscale:</b> http://100.80.195.51:5000</p>
+            <p><b>Via Ngrok:</b> https://xxx.ngrok.io</p>
+            <br>
+            <p>Jika gagal: pastikan Firewall PC mengizinkan port 5000</p>
+        </div>
+        <div class="note-box danger">
+            <div class="note-title">[ PERINGATAN HUKUM: SPY FEATURES #75 #76 #78 ]</div>
+            <p>Fitur <b>Spy Camera</b> (kamera depan & belakang) dan <b>Audio Monitor</b> hanya boleh digunakan pada
+                perangkat yang <b>Anda miliki sendiri</b> atau dengan <b>izin tertulis pemilik</b>.</p>
+            <br>
+            <p>Penggunaan tanpa izin merupakan <b>pelanggaran hukum privasi</b> dan dapat dikenakan sanksi pidana sesuai
+                UU ITE.</p>
+        </div>
+    </div>
+
+    <!-- SURVEILLANCE & STEALTH -->
+    <div class="section" style="margin-top:24px;">
+        <div class="section-title">🕵️ 09 // SURVEILLANCE & STEALTH (ELITE COMMANDS)</div>
+        <div class="arch-box">Modul ini berisi perintah-perintah tingkat tinggi untuk penguasaan sistem Armada secara
+            mutlak tanpa terdeteksi oleh pemilik perangkat.</div>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width:32px;">#ID</th>
+                    <th style="width:155px;">COMMAND</th>
+                    <th>DETAIL OPERASI</th>
+                    <th style="width:80px;">SISTEM</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>66</td>
+                    <td>PHANTOM_OVERLORD</td>
+                    <td><b>MASTER PROTOCOL.</b> Melakukan full-cleaning, injeksi DB Magisk, dan persistensi port 5555
+                        dalam satu klik.</td>
+                    <td><span class="tag tag-input">ROOTED</span></td>
+                </tr>
+                <tr>
+                    <td>100</td>
+                    <td>MAGISK DB INJECT</td>
+                    <td>Menyuntikkan izin <i>Always Grant</i> ke database Magisk agar tidak muncul jendela konfirmasi di
+                        HP.</td>
+                    <td><span class="tag tag-input">ROOTED</span></td>
+                </tr>
+                <tr>
+                    <td>101</td>
+                    <td>PHANTOM_SU LINK</td>
+                    <td>Memasang binary <i>SU bridge</i> cadangan untuk akses root walaupun Magisk disembunyikan.</td>
+                    <td><span class="tag tag-input">ROOTED</span></td>
+                </tr>
+                <tr>
+                    <td>102</td>
+                    <td>REBOOT SURVIVAL</td>
+                    <td>Memasang script boot-start agar port 5555 tetap aktif walaupun HP dimatikan dan dinyalakan
+                        ulang.</td>
+                    <td>103</td>
+                    <td>HIDE ROOT TRACE</td>
+                    <td>Menyembunyikan jejak aktivitas superuser dari sistem logging Android dan aplikasi antivirus.
+                    </td>
+                    <td><span class="tag tag-input">STEALTH</span></td>
+                </tr>
+                <tr>
+                    <td>104</td>
+                    <td>MASS_FLEET_COMMAND</td>
+                    <td><b>TACTICAL BROADCAST.</b> Menjalankan perintah apa pun (misal #9 atau #66) ke seluruh armada
+                        target secara bersamaan.</td>
+                    <td><span class="tag tag-input">GLOBAL</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- TROUBLESHOOTING -->
+    <div class="section" style="margin-top:16px;">
+        <div class="section-title">🔧 10 // TROUBLESHOOTING CEPAT</div>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width:200px;">MASALAH</th>
+                    <th>SOLUSI</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>HP tidak terdeteksi</td>
+                    <td>Klik <b>#5</b> (Restart ADB) → tunggu 5 detik → klik <b>#1</b> (List Devices). Pastikan USB
+                        Debugging aktif di HP</td>
+                </tr>
+                <tr>
+                    <td>ADB Timeout</td>
+                    <td>Klik <b>#5</b> → tunggu → coba lagi. Jika terus timeout, cabut-pasang USB atau restart HP</td>
+                </tr>
+                <tr>
+                    <td>Unauthorized</td>
+                    <td>Lihat layar HP → ada dialog izin debug → tap <b>"Izinkan"</b> atau <b>"Allow"</b></td>
+                </tr>
+                <tr>
+                    <td>Tidak bisa konek WiFi</td>
+                    <td>Pastikan sudah jalankan <b>#80</b> saat USB masih terpasang. Cek IP HP di Pengaturan → WiFi →
+                        Detail</td>
+                </tr>
+                <tr>
+                    <td>SERVER OFFLINE dari HP</td>
+                    <td>Pastikan <b>bat.bat</b> sedang berjalan di PC. Cek Firewall Windows untuk port 5000. Gunakan IP
+                        Tailscale PC</td>
+                </tr>
+                <tr>
+                    <td>Tailscale tidak terdeteksi</td>
+                    <td>Buka cmd → ketik <b>tailscale status</b>. Pastikan keduanya login akun yang sama dan Tailscale
+                        aktif</td>
+                </tr>
+                <tr>
+                    <td>Spy Cam tidak muncul</td>
+                    <td>Pastikan <b>scrcpy.exe</b> ada di folder yang sama dengan server.py. Cek apakah HP memiliki
+                        kamera aktif</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="doc-footer">
+        <span>SPY KILLER PRO v2.7-STABLE // KALI EDITION COMMAND HUB</span>
+        <span>UPDATED: 04-APR-2026 // 18:05 WIB</span>
+        <span>CONFIDENTIAL — AUTHORIZED USE ONLY</span>
+    </div>
+
+</body>
+
+</html>

